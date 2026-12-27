@@ -144,3 +144,29 @@ body{background:#101010;color:#fffaf4;font-family:var(--body);font-size:16px;lin
  #bookPrev{grid-area:prev}.book-meter{grid-area:meter;min-width:0;width:100%;gap:10px}.book-count{font-size:10px;letter-spacing:.04em;white-space:normal;line-height:1.45}.book-track{min-width:40px}.book-dots{grid-area:dots;justify-content:center;gap:10px}.book-arrow{width:46px;height:46px}
 }
 @media(max-width:380px){.book{aspect-ratio:1.33}.book-controls{grid-template-columns:44px minmax(0,1fr) 44px;gap:10px 7px}.book-arrow{width:44px;height:44px}.book-count{font-size:9px}}
+
+/* Artwork-first mobile sizing: show every edge of each design */
+.art-card img,.work-card img,.slide-image,.feature-image,.book-page img{object-fit:contain!important}
+@media(max-width:760px){
+ .hero h1{font-size:clamp(48px,12vw,64px);line-height:1.1;letter-spacing:-.035em;margin:22px 0}
+ .hero-lead{font-size:15px;line-height:1.72;max-width:36ch;margin:18px 0 20px}
+ .section-head h2,.client-intro h2,.book-copy h2{font-size:clamp(36px,9vw,52px);line-height:1.1;letter-spacing:-.03em}
+ .section-head p,.client-intro p,.book-copy p{font-size:14px;line-height:1.72}
+ .feature-art{height:min(108vw,520px);min-height:330px}
+ .feature-image{inset:5px;width:calc(100% - 10px);height:calc(100% - 10px)}
+ .feature-index{font-size:44px;line-height:1.08;margin:16px 0 10px}
+ .feature-copy h3{font-size:clamp(28px,7.4vw,38px);line-height:1.16}
+ .feature-copy p{font-size:14px;line-height:1.72;margin:15px 0}
+ .client-panel{padding:18px;gap:20px}
+ .client-intro{padding:3px}
+ .gallery{aspect-ratio:.88;min-height:320px;max-height:70svh}
+ .slide-image{padding:4px}
+ .book-copy h2{font-size:clamp(40px,10vw,54px)}
+ .book-count{font-size:9px}
+}
+@media(max-width:380px){
+ .hero h1{font-size:48px}
+ .section-head h2,.client-intro h2,.book-copy h2{font-size:36px}
+ .feature-art{min-height:300px;height:108vw}
+ .gallery{aspect-ratio:.82;min-height:300px}
+}
