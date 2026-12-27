@@ -1,11 +1,12 @@
 # Portfolio
 
-A responsive creative portfolio with animated details, client profiles, swipeable design galleries, motion previews, and an interactive ONYX prospectus.
+A playful, motion-led design portfolio with client galleries, animated transitions, promotional video, and a two-page prospectus flipbook.
 
 ## Site structure
 - `index.html` — portfolio website
+- `styles.css` and `app.js` — visual system, motion, and interactions
 - `assets/images/` — client and design-type labeled image previews and prospectus pages
-- `assets/videos/` — promotional motion pieces
-- `documents/` — PDF portfolio and ONYX prospectus
+- `assets/videos/` — motion pieces
+- `documents/` — portfolio PDF and ONYX prospectus
 
-The complete local package also keeps the original supplied artwork in `source-artwork/<client>/<design type>/`.
+The full local package also keeps original supplied artwork organized by client and design type.
