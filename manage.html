@@ -14,7 +14,7 @@
     <header class="top"><div class="brand"><span class="mark">D</span> DEZINER LAB · DESIGN MANAGER</div><a href="index.html">← Back to portfolio</a></header>
     <div class="eyebrow">No-code portfolio updates</div>
     <h1>Add a new <span>design.</span></h1>
-    <p class="intro">Choose an existing client and design type, or create a new one. Artwork is resized safely to fit the page without cropping. Your additions are saved in this browser and appear here when you open your portfolio. Export one update file when you want everyone to see them.</p>
+    <p class="intro">Choose an existing client and design type, or create a new one. Artwork stays proportional and fully visible on every screen. Drafts are saved only in this browser; export one update file when you are ready to publish.</p>
     <section class="card" aria-label="Add a design">
       <form id="designForm" class="form-grid">
         <div class="field"><label for="title">Design title</label><input id="title" required maxlength="100" placeholder="Example: Summer campaign poster"></div>
@@ -28,7 +28,7 @@
       <div class="status" id="status" role="status" aria-live="polite"></div>
       <div class="saved"><h2>Your added designs <span id="itemCount"></span></h2><div class="list" id="savedList"></div></div>
     </section>
-    <aside class="help"><strong>Publish your additions to everyone</strong><ol><li>Add designs here. They show on your own portfolio in this browser.</li><li>Choose <b>Download website update</b>. It creates <code>portfolio-additions.json</code>.</li><li>In your <code>D:\GITHUB\Portfolio Website Refresh\assets\data</code> folder, replace <code>portfolio-additions.json</code> with the downloaded file.</li><li>Upload that JSON file to the same folder in your GitHub repository and commit the change. The website arranges new and existing client galleries automatically.</li></ol><div class="warning">The portfolio is hosted on static GitHub Pages, so this editor cannot write changes to the shared website by itself. Publishing the exported file keeps the site owner-controlled without editing code.</div></aside>
+    <aside class="help"><strong>Publish your additions to everyone</strong><ol><li>Add designs here. They appear in this browser's preview.</li><li>Choose <b>Download website update</b> to export <code>portfolio-additions.json</code>.</li><li>Replace <code>assets/data/portfolio-additions.json</code> in your portfolio files with the downloaded file.</li><li>Upload the JSON file to the same folder in your GitHub repository and commit the change. The website automatically adds designs to the selected-work viewer and matching client gallery.</li></ol><div class="warning">This site uses static GitHub Pages, so the editor cannot publish changes directly. Anyone can create a local draft, but only someone with write access to your GitHub repository can publish it to the live portfolio. No code edits or external service credentials are needed.</div></aside>
   </main>
   <script src="manage.js?v=1"></script>
 </body>
