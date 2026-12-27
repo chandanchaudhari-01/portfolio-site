@@ -170,3 +170,18 @@ body{background:#101010;color:#fffaf4;font-family:var(--body);font-size:16px;lin
  .feature-art{min-height:300px;height:108vw}
  .gallery{aspect-ratio:.82;min-height:300px}
 }
+
+@media(max-width:760px){
+ .hero-lead,.section-head p,.client-intro p,.feature-copy p,.book-copy p{font-size:16px;line-height:1.75}
+ .feature-art{height:min(100vw,560px);min-height:320px}
+ .gallery{aspect-ratio:.78;min-height:0;max-height:75svh}
+ .gallery-controls{gap:9px;flex-wrap:wrap}
+ .gallery-title,.gallery-counter,.client-count,.feature-client,.book-count{font-size:12px}
+ .slide-tag{font-size:10px}
+ .type-chip{font-size:10px}
+ .round-btn{width:44px;height:44px}
+}
+
+@media(max-width:380px){
+ .feature-art{height:min(100vw,560px);min-height:290px}
+}
