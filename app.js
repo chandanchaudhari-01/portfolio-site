@@ -1,60 +1,171 @@
-(async()=>{const baseData=JSON.parse(document.getElementById('portfolio-data').textContent);let additions=[];try{const r=await fetch('assets/data/portfolio-additions.json',{cache:'no-store'});if(r.ok){const list=await r.json();if(Array.isArray(list))additions.push(...list)}}catch{}try{const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('deziner-portfolio',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('designs'))req.result.createObjectStore('designs',{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});const list=await new Promise((resolve,reject)=>{const req=db.transaction('designs','readonly').objectStore('designs').getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)});additions.push(...list);db.close()}catch{}const merged=new Map();for(const item of [...additions,...baseData])merged.set(item.id||(String(item.clientKey)+"|"+String(item.title)+"|"+String(item.src)),item);const data=[...merged.values()];function media(src){const p=src.split('/');if(p.length===5&&p[0]=='assets'&&p[1]=='images'){const client=p[2];const category=p[3].replace(/^\d+_/,'');const file=p[4];return 'assets/images/'+[client,category,file].join('__')}return src}const workData=data.filter(x=>x.category!=='Prospectus');const caps=s=>s.replace(/\b\w/g,c=>c.toUpperCase());const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');const groups=[...new Map(workData.map(x=>[x.clientKey,{key:x.clientKey,name:x.client}])).values()];const bookPages=data.filter(x=>x.clientKey==='01_ONYX_Education_Consultancy'&&x.category==='Prospectus').sort((a,b)=>a.title.localeCompare(b.title)).map(x=>media(x.src));const motionFiles=['assets/videos/01_Promotional_Motion_Banner.mp4','assets/videos/02_Promotional_Motion_Banner.mp4','assets/videos/03_Promotional_Motion_Banner.mp4'];
-const heroPick=(key,idx)=>workData.filter(x=>x.clientKey===key)[idx]?.src||workData[idx]?.src;document.getElementById('heroA').src=media(heroPick('01_ONYX_Education_Consultancy',1));document.getElementById('heroB').src=media(heroPick('02_Express_Mobile',2));document.getElementById('heroC').src=media(heroPick('03_Chitwan_School_of_Fashion',4));
-const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');obs.unobserve(e.target)}}),{threshold:.12});function observe(){document.querySelectorAll('.reveal:not(.is-visible),.client-panel:not(.is-visible)').forEach(x=>obs.observe(x))}
-const filters=document.getElementById('filters');const categories=['All the things',...new Set(workData.map(x=>caps(x.category)))];categories.forEach((c,i)=>{let b=document.createElement('button');b.className='filter'+(!i?' active':'');b.textContent=c;b.onclick=()=>{document.querySelectorAll('.filter').forEach(q=>q.classList.remove('active'));b.classList.add('active');renderWork(i?workData.filter(x=>caps(x.category)===c):workData)};filters.append(b)});
-let featureItems=workData,featureIndex=0,featureBusy=false,featureImage=document.getElementById('featureImage');const featurePanel=document.getElementById('featurePanel'),featureArt=document.getElementById('featureArt'),featureTitle=document.getElementById('featureTitle'),featureType=document.getElementById('featureType'),featureClient=document.getElementById('featureClient'),featureIndexText=document.getElementById('featureIndex'),featurePageLabel=document.getElementById('featurePageLabel'),featureProgress=document.getElementById('featureProgress');function paintFeature(dir=0){let item=featureItems[featureIndex]||workData[0];if(!item)return;let page=String(featureIndex+1).padStart(2,'0'),total=String(featureItems.length).padStart(2,'0');featureTitle.textContent=item.title;featureType.textContent=caps(item.category);featureClient.textContent=item.client.toUpperCase()+' ↗';featureClient.href='#client-'+slug(item.clientKey);featureIndexText.textContent=page+' / '+total;featurePageLabel.textContent='PAGE '+page+' OF '+total;featureProgress.style.width=((featureIndex+1)/featureItems.length*100)+'%';if(dir&&featureImage){featureBusy=true;let old=featureImage;old.className='feature-image out-'+(dir>0?'next':'prev');let next=document.createElement('img');next.id='featureImage';next.className='feature-image in-'+(dir>0?'next':'prev');next.alt=item.title;next.src=media(item.src);featureArt.append(next);featureImage=next;let wipe=document.createElement('i');wipe.className='feature-wipe';featureArt.append(wipe);featurePanel.classList.add('turning');setTimeout(()=>{old.remove();wipe.remove();next.className='feature-image';featurePanel.classList.remove('turning');featureBusy=false},710)}else{featureImage.src=media(item.src);featureImage.alt=item.title}}function renderWork(arr){featureItems=arr.length?arr:workData;featureIndex=0;paintFeature()}function moveFeature(d){if(featureBusy||featureItems.length<2)return;featureIndex=(featureIndex+d+featureItems.length)%featureItems.length;paintFeature(d)}renderWork(workData);document.getElementById('featurePrev').onclick=()=>moveFeature(-1);document.getElementById('featureNext').onclick=()=>moveFeature(1);featurePanel.addEventListener('keydown',e=>{if(e.key==='ArrowRight')moveFeature(1);if(e.key==='ArrowLeft')moveFeature(-1)});let featureTouch=0;featureArt.addEventListener('touchstart',e=>featureTouch=e.touches[0].clientX,{passive:true});featureArt.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-featureTouch;if(Math.abs(dx)>45)moveFeature(dx<0?1:-1)},{passive:true});const stack=document.getElementById('clientStack');groups.forEach((g,i)=>{const items=workData.filter(x=>x.clientKey===g.key);let el=document.createElement('article');el.className='client-panel';el.id='client-'+slug(g.key);el.innerHTML=`<div class="client-intro"><div class="client-number">CLIENT WORLD ${String(i+1).padStart(2,'0')} / ${String(groups.length).padStart(2,'0')}</div><h2>${g.name}</h2><p>A little collection of visual work, with its own style and point of view. Take a look around.</p><div class="type-chips">${[...new Set(items.map(x=>x.category))].map(c=>`<span class="type-chip">${caps(c)}</span>`).join('')}</div><div class="client-count">${items.length} pieces · swipe or tap arrows</div></div><div class="gallery-shell"><div class="gallery" role="region" tabindex="0" aria-label="${g.name} design gallery"><img class="slide-image" alt=""><div class="gallery-topline"><span class="slide-tag">${g.name}</span><span class="slide-num">01 / ${String(items.length).padStart(2,'0')}</span></div><span class="gallery-hint">↔ take it for a spin</span></div><div class="gallery-controls"><div class="gallery-arrows"><button class="round-btn prev" aria-label="Previous design">←</button><button class="round-btn next" aria-label="Next design">→</button><button class="gallery-pause" aria-label="Pause slideshow">Ⅱ</button></div><div class="gallery-progress"><i></i></div><span class="gallery-title"></span><span class="gallery-counter"></span></div></div>`;stack.append(el);const gallery=el.querySelector('.gallery');let img=el.querySelector('.slide-image'),title=el.querySelector('.gallery-title'),counter=el.querySelector('.gallery-counter'),num=el.querySelector('.slide-num'),bar=el.querySelector('.gallery-progress i'),pause=el.querySelector('.gallery-pause');let idx=0,busy=false,paused=false,timer;function update(){img.src=media(items[idx].src);img.alt=items[idx].title;title.textContent=items[idx].title;counter.textContent=`${idx+1} / ${items.length}`;num.textContent=`${String(idx+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}`;bar.style.width=`${((idx+1)/items.length)*100}%`}function move(d){if(busy||items.length<2)return;busy=true;let next=(idx+d+items.length)%items.length;let old=img.cloneNode();old.className=`slide-image exit-${d>0?'next':'prev'}`;img.replaceWith(old);let incoming=document.createElement('img');incoming.className=`slide-image enter-${d>0?'next':'prev'}`;incoming.src=media(items[next].src);incoming.alt=items[next].title;gallery.insertBefore(incoming,gallery.querySelector('.gallery-topline'));let flash=document.createElement('i');flash.className='gallery-flash';gallery.append(flash);idx=next;img=incoming;title.textContent=items[idx].title;counter.textContent=`${idx+1} / ${items.length}`;num.textContent=`${String(idx+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}`;bar.style.width=`${((idx+1)/items.length)*100}%`;setTimeout(()=>{old.remove();flash.remove();incoming.className='slide-image';busy=false},690)}update();el.querySelector('.prev').onclick=()=>move(-1);el.querySelector('.next').onclick=()=>move(1);pause.onclick=()=>{paused=!paused;pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')};timer=setInterval(()=>{if(!paused&&!document.hidden&&!el.matches(':hover'))move(1)},6200);gallery.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});let x0=0;gallery.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});gallery.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>48)move(dx<0?1:-1)},{passive:true})});observe();
-const mg=document.getElementById('motionGrid');motionFiles.forEach((src,i)=>{let c=document.createElement('article');c.className='motion-card reveal';c.innerHTML=`<video src="${src}" muted loop playsinline preload="metadata"></video><div class="motion-label"><div><b>Motion<br>piece ${String(i+1).padStart(2,'0')}</b><br><small>Promotional banner</small></div><button class="play-badge" aria-label="Play motion piece">▶</button></div>`;let v=c.querySelector('video'),b=c.querySelector('.play-badge');b.onclick=async()=>{if(v.paused){try{await v.play();b.textContent='Ⅱ'}catch{b.textContent='↗'}}else{v.pause();b.textContent='▶'}};mg.append(c)});observe();
-let spread=0;const total=Math.ceil(bookPages.length/2),book=document.getElementById('book'),left=document.getElementById('bookLeft'),right=document.getElementById('bookRight'),front=document.getElementById('leafFront'),back=document.getElementById('leafBack'),count=document.getElementById('bookCount'),progress=document.getElementById('bookProgress'),dots=document.getElementById('bookDots');function pageAt(n){if(bookPages[n])return bookPages[n];return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800"><rect width="600" height="800" fill="#19152a"/><text x="300" y="385" text-anchor="middle" fill="#d8ff42" font-family="Arial" font-size="30">THE END · THANK YOU</text><text x="300" y="435" text-anchor="middle" fill="white" font-family="Arial" font-size="18">ONYX EDUCATION CONSULTANCY</text></svg>')}function drawBook(){let p=[pageAt(spread*2),pageAt(spread*2+1)];left.src=p[0];right.src=p[1];left.alt=`Prospectus page ${spread*2+1}`;right.alt=spread*2+2<=bookPages.length?`Prospectus page ${spread*2+2}`:'Inside back cover';count.textContent=`Spread ${spread+1} / ${total} · pages ${spread*2+1}–${Math.min(spread*2+2,bookPages.length)}`;progress.style.width=`${((spread+1)/total)*100}%`;dots.innerHTML=Array.from({length:total},(_,i)=>`<button class="book-dot ${i===spread?'active':''}" aria-label="Go to spread ${i+1}"></button>`).join('');dots.querySelectorAll('button').forEach((d,i)=>d.onclick=()=>turnTo(i));front.src=p[1];back.src=pageAt(Math.min(spread*2+2,bookPages.length-1))}let bookBusy=false;function turn(d){let n=Math.max(0,Math.min(total-1,spread+d));if(n===spread||bookBusy)return;bookBusy=true;let curr=spread;front.src=pageAt(d>0?curr*2+1:curr*2);back.src=pageAt(d>0?Math.min(curr*2+2,bookPages.length-1):Math.max(0,curr*2-1));book.classList.add(d>0?'turn-next':'turn-prev');setTimeout(()=>{spread=n;book.classList.remove('turn-next','turn-prev');drawBook();bookBusy=false},800)}function turnTo(n){if(n!==spread)turn(n>spread?1:-1)}document.getElementById('bookNext').onclick=()=>turn(1);document.getElementById('bookPrev').onclick=()=>turn(-1);let bookTouchX=0;book.addEventListener('touchstart',e=>{bookTouchX=e.changedTouches[0].clientX},{passive:true});book.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-bookTouchX;if(Math.abs(dx)>42)turn(dx<0?1:-1)},{passive:true});book.addEventListener('keydown',e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});drawBook();
-const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');menu.onclick=()=>nav.classList.toggle('open');nav.querySelectorAll('a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));document.getElementById('motionToggle').onclick=e=>{let paused=document.body.classList.toggle('pause-motion');e.currentTarget.textContent=paused?'▶':'Ⅱ';e.currentTarget.setAttribute('aria-label',paused?'Play animations':'Pause animations')};window.addEventListener('scroll',()=>{let d=document.documentElement;document.getElementById('progress').style.width=`${d.scrollTop/(d.scrollHeight-d.clientHeight)*100}%`});
-document.title='Chandan Chaudhari — Graphic Designer';
-const logo=document.querySelector('.logo');
-if(logo)logo.innerHTML='<span class="logo-mark">CC</span><span>CHANDAN CHAUDHARI</span>';
-const kicker=document.querySelector('.kicker');
-if(kicker)kicker.innerHTML='<i class="live-dot"></i> Graphic designer · Kathmandu, Nepal';
-const heroTitle=document.querySelector('.hero h1');
-if(heroTitle)heroTitle.innerHTML='<span class="kinetic">CHANDAN</span><span class="kinetic">CHAUDHARI<span class="period">.</span></span>';
-const heroLead=document.querySelector('.hero-lead');
-if(heroLead)heroLead.innerHTML='Brand and communication designer creating clear, memorable visual systems for businesses, education, hospitality and events.';
-const heroActions=document.querySelector('.hero-actions');
-if(heroActions)heroActions.innerHTML='<a class="button" href="#work">View selected work ↓</a><a class="button outline" href="https://wa.me/message/KFHWBM3IJPDUC1" target="_blank" rel="noopener">WhatsApp me ↗</a>';
-const heroNote=document.querySelector('.hero-note');
-if(heroNote)heroNote.textContent='Brand identity · Campaign design · Social media · Print';
-const workEyebrow=document.querySelector('#work .eyebrow');
-if(workEyebrow)workEyebrow.textContent='Selected portfolio';
-const workHeading=document.querySelector('#work .section-head h2');
-if(workHeading)workHeading.innerHTML='Selected<br>work';
-const workIntro=document.querySelector('#work .section-head p');
-if(workIntro)workIntro.textContent='A focused collection of brand, campaign and communication work across print and digital formats.';
-const clientEyebrow=document.querySelector('#clients .eyebrow');
-if(clientEyebrow)clientEyebrow.textContent='Client projects';
-const clientHeading=document.querySelector('#clients .section-head h2');
-if(clientHeading)clientHeading.innerHTML='Selected<br>clients';
-const clientIntro=document.querySelector('#clients .section-head p');
-if(clientIntro)clientIntro.textContent='Brand systems and campaign assets developed for organizations across education, retail, events and professional services.';
-const motionEyebrow=document.querySelector('#motion .eyebrow');
-if(motionEyebrow)motionEyebrow.textContent='Motion design';
-const motionHeading=document.querySelector('#motion .section-head h2');
-if(motionHeading)motionHeading.innerHTML='Motion<br>work';
-const motionIntro=document.querySelector('#motion .section-head p');
-if(motionIntro)motionIntro.textContent='Short-form promotional motion designed for digital channels.';
-const contactHeading=document.querySelector('.contact-copy h2');
-if(contactHeading)contactHeading.innerHTML='Let’s work<br>together.';
-const contactCopy=document.querySelector('.contact-copy');
-if(contactCopy&&!contactCopy.querySelector('.contact-details')){
- const details=document.createElement('div');
- details.className='contact-details';
- details.innerHTML='<p>Bharatpur-10, Kamana Chowk, Nepal</p><a href="tel:+9779812662292">+977-9812662292</a><a href="mailto:chandan@whitehouse.com.np">chandan@whitehouse.com.np</a><a href="mailto:jaiswalc064@gmail.com">jaiswalc064@gmail.com</a>';
- contactCopy.append(details);
-}
-const contactButton=document.querySelector('.contact-card .button');
-if(contactButton){
- contactButton.textContent='Chat on WhatsApp ↗';
- contactButton.href='https://wa.me/message/KFHWBM3IJPDUC1';
- contactButton.target='_blank';
- contactButton.rel='noopener';
-}
-const footer=document.querySelector('.footer span');
-if(footer)footer.textContent='CHANDAN CHAUDHARI · GRAPHIC DESIGNER';
-const marqueeTrack=document.querySelector('.marquee-track');
-if(marqueeTrack)marqueeTrack.innerHTML='<span>BRAND DESIGN <b>✦</b></span><span>CAMPAIGN DESIGN <b>✦</b></span><span>VISUAL COMMUNICATION <b>✦</b></span><span>BRAND DESIGN <b>✦</b></span><span>CAMPAIGN DESIGN <b>✦</b></span><span>VISUAL COMMUNICATION <b>✦</b></span>';
+﻿(async()=>{
+  const baseData=JSON.parse(document.getElementById('portfolio-data').textContent);
+  let additions=[];
+  try{
+    const response=await fetch('assets/data/portfolio-additions.json',{cache:'no-store'});
+    if(response.ok){const value=await response.json();if(Array.isArray(value))additions=value;}
+  }catch{}
+  try{
+    const db=await new Promise((resolve,reject)=>{
+      const request=indexedDB.open('deziner-portfolio',1);
+      request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('designs'))request.result.createObjectStore('designs',{keyPath:'id'})};
+      request.onsuccess=()=>resolve(request.result);
+      request.onerror=()=>reject(request.error);
+    });
+    const saved=await new Promise((resolve,reject)=>{
+      const request=db.transaction('designs','readonly').objectStore('designs').getAll();
+      request.onsuccess=()=>resolve(request.result||[]);
+      request.onerror=()=>reject(request.error);
+    });
+    additions=[...saved,...additions];
+    db.close();
+  }catch{}
+  const merged=new Map();
+  for(const item of [...additions,...baseData])merged.set(item.id||(String(item.clientKey)+'|'+String(item.title)+'|'+String(item.src)),item);
+  const data=[...merged.values()];
+  const workData=data.filter(item=>item.category!=='Prospectus');
+  const caps=value=>value.replace(/\b\w/g,letter=>letter.toUpperCase());
+  const slug=value=>value.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+  const media=src=>src;
+
+  const heroMain=document.getElementById('heroA');
+  const heroSide=document.getElementById('heroB');
+  const heroSmall=document.getElementById('heroC');
+  if(heroMain)heroMain.src=media(workData.find(item=>item.category==='Admissions')?.src||workData[0]?.src||'');
+  if(heroSide)heroSide.src=media(workData.find(item=>item.category==='Social Media Campaigns')?.src||workData[1]?.src||'');
+  if(heroSmall)heroSmall.src=media(workData.find(item=>item.category==='Event Campaign')?.src||workData[2]?.src||'');
+
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+  }),{threshold:.12});
+
+  const reveal=()=>document.querySelectorAll('.reveal:not(.is-visible)').forEach(element=>observer.observe(element));
+  reveal();
+
+  const filters=document.getElementById('filters');
+  const categories=['All the things',...new Set(workData.map(item=>caps(item.category)))];
+  categories.forEach((category,index)=>{
+    const button=document.createElement('button');
+    button.className='filter'+(!index?' active':'');
+    button.textContent=category;
+    button.onclick=()=>{
+      document.querySelectorAll('.filter').forEach(item=>item.classList.remove('active'));
+      button.classList.add('active');
+      renderWork(index?workData.filter(item=>caps(item.category)==category):workData);
+    };
+    filters.append(button);
+  });
+
+  let featureItems=workData;
+  let featureIndex=0;
+  let featureBusy=false;
+  let featureImage=document.getElementById('featureImage');
+  const featurePanel=document.getElementById('featurePanel');
+  const featureArt=document.getElementById('featureArt');
+  const featureTitle=document.getElementById('featureTitle');
+  const featureType=document.getElementById('featureType');
+  const featureClient=document.getElementById('featureClient');
+  const featureIndexText=document.getElementById('featureIndex');
+  const featurePageLabel=document.getElementById('featurePageLabel');
+  const featureProgress=document.getElementById('featureProgress');
+
+  function paintFeature(){
+    const item=featureItems[featureIndex]||workData[0];
+    if(!item)return;
+    const page=String(featureIndex+1).padStart(2,'0');
+    const total=String(featureItems.length).padStart(2,'0');
+    featureTitle.textContent=item.title;
+    featureType.textContent=caps(item.category);
+    featureClient.textContent=item.client.toUpperCase()+' ↗';
+    featureClient.href='#client-'+slug(item.clientKey);
+    featureIndexText.textContent=page+' / '+total;
+    featurePageLabel.textContent=page+' / '+total;
+    featureProgress.style.width=((featureIndex+1)/featureItems.length*100)+'%';
+    featureImage.src=media(item.src);
+    featureImage.alt=item.title;
+  }
+  function renderWork(items){
+    featureItems=items.length?items:workData;
+    featureIndex=0;
+    paintFeature();
+  }
+  function moveFeature(direction){
+    if(featureBusy||featureItems.length<2)return;
+    featureIndex=(featureIndex+direction+featureItems.length)%featureItems.length;
+    paintFeature();
+  }
+  renderWork(workData);
+  document.getElementById('featurePrev').onclick=()=>moveFeature(-1);
+  document.getElementById('featureNext').onclick=()=>moveFeature(1);
+  featurePanel.addEventListener('keydown',event=>{
+    if(event.key==='ArrowRight')moveFeature(1);
+    if(event.key==='ArrowLeft')moveFeature(-1);
+  });
+
+  const groups=[...new Map(workData.map(item=>[item.clientKey,{key:item.clientKey,name:item.client}])).values()];
+  const stack=document.getElementById('clientStack');
+  groups.forEach((group,index)=>{
+    const items=workData.filter(item=>item.clientKey===group.key);
+    const panel=document.createElement('article');
+    panel.className='client-panel';
+    panel.id='client-'+slug(group.key);
+    panel.innerHTML=`<div class="client-intro"><div class="client-number">Project ${String(index+1).padStart(2,'0')} / ${String(groups.length).padStart(2,'0')}</div><h2>${group.name}</h2><p>Visual work organized by format and communication need.</p><div class="type-chips">${[...new Set(items.map(item=>item.category))].map(category=>`<span class="type-chip">${caps(category)}</span>`).join('')}</div><div class="client-count">${items.length} selected pieces</div></div><div class="gallery-shell"><div class="gallery" role="region" tabindex="0" aria-label="${group.name} design gallery"><img class="slide-image" alt=""><div class="gallery-topline"><span class="slide-tag">${group.name}</span><span class="slide-num">01 / ${String(items.length).padStart(2,'0')}</span></div></div><div class="gallery-controls"><div class="gallery-arrows"><button class="round-btn prev" aria-label="Previous design">←</button><button class="round-btn next" aria-label="Next design">→</button></div><div class="gallery-progress"><i></i></div><span class="gallery-title"></span><span class="gallery-counter"></span></div></div>`;
+    stack.append(panel);
+
+    const gallery=panel.querySelector('.gallery');
+    let image=panel.querySelector('.slide-image');
+    const title=panel.querySelector('.gallery-title');
+    const counter=panel.querySelector('.gallery-counter');
+    const num=panel.querySelector('.slide-num');
+    const bar=panel.querySelector('.gallery-progress i');
+    let itemIndex=0;
+    let busy=false;
+    function update(){
+      image.src=media(items[itemIndex].src);
+      image.alt=items[itemIndex].title;
+      title.textContent=items[itemIndex].title;
+      counter.textContent=`${itemIndex+1} / ${items.length}`;
+      num.textContent=`${String(itemIndex+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}`;
+      bar.style.width=((itemIndex+1)/items.length*100)+'%';
+    }
+    function move(direction){
+      if(busy||items.length<2)return;
+      busy=true;
+      itemIndex=(itemIndex+direction+items.length)%items.length;
+      update();
+      setTimeout(()=>busy=false,180);
+    }
+    update();
+    panel.querySelector('.prev').onclick=()=>move(-1);
+    panel.querySelector('.next').onclick=()=>move(1);
+    gallery.addEventListener('keydown',event=>{
+      if(event.key==='ArrowRight')move(1);
+      if(event.key==='ArrowLeft')move(-1);
+    });
+  });
+  reveal();
+
+  const motionFiles=['assets/videos/01_Promotional_Motion_Banner.mp4','assets/videos/02_Promotional_Motion_Banner.mp4','assets/videos/03_Promotional_Motion_Banner.mp4'];
+  const motionGrid=document.getElementById('motionGrid');
+  motionFiles.forEach((source,index)=>{
+    const card=document.createElement('article');
+    card.className='motion-card reveal';
+    card.innerHTML=`<video src="${source}" muted loop playsinline preload="metadata"></video><div class="motion-label"><div><b>Motion ${String(index+1).padStart(2,'0')}</b><br><small>Promotional banner</small></div><button class="play-badge" aria-label="Play motion piece">▶</button></div>`;
+    const video=card.querySelector('video');
+    const button=card.querySelector('.play-badge');
+    button.onclick=async()=>{
+      if(video.paused){try{await video.play();button.textContent='Ⅱ'}catch{button.textContent='↗'}}else{video.pause();button.textContent='▶'}
+    };
+    motionGrid.append(card);
+  });
+  reveal();
+
+  const menu=document.getElementById('menu');
+  const nav=document.getElementById('navlinks');
+  menu.onclick=()=>nav.classList.toggle('open');
+  nav.querySelectorAll('a').forEach(link=>link.onclick=()=>nav.classList.remove('open'));
+  window.addEventListener('scroll',()=>{
+    const root=document.documentElement;
+    document.getElementById('progress').style.width=(root.scrollTop/(root.scrollHeight-root.clientHeight)*100)+'%';
+  });
 })();
