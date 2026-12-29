@@ -1,269 +1,163 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09111f">
-  <title>Chandan Chaudhari — Graphic Designer</title>
-  <meta name="description" content="Selected graphic design, campaign, print and digital content work by Chandan Chaudhari.">
-  <link rel="stylesheet" href="styles.css?v=deziner-9">
+  <meta name="theme-color" content="#0A0A0A">
+  <title>CHANDAN® — Design in Motion</title>
+  <meta name="description" content="Graphic Designer and Digital Content Specialist portfolio by Chandan Chaudhari.">
+  <meta property="og:title" content="CHANDAN® — Design in Motion">
+  <meta property="og:description" content="Ideas, campaigns and visual systems by Chandan Chaudhari.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chandanchaudhari-01.github.io/portfolio-site/">
+  <link rel="stylesheet" href="styles.css?v=studio-1">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  <div class="page-loader" id="pageLoader" aria-hidden="true"><div class="loader-mark">CC®</div><div class="loader-line"><i></i></div></div>
+  <div class="cursor" id="cursor"><span id="cursorLabel">View</span></div>
+  <div class="cursor-dot"></div>
   <div class="progress" id="progress"></div>
 
-  <header class="nav glass">
-    <a class="brand" href="#top" aria-label="Chandan Chaudhari home">
-      <span class="brand-mark">CC</span>
-      <span class="brand-name">Chandan<br><b>Chaudhari</b></span>
-    </a>
+  <header class="nav" id="nav">
+    <a class="wordmark" href="#home" aria-label="CHANDAN home"><b>CHANDAN</b><sup>®</sup></a>
     <nav class="navlinks" id="navlinks" aria-label="Primary navigation">
+      <a href="#home" class="active">Home</a>
       <a href="#work">Work</a>
-      <a href="#profile">Profile</a>
-      <a href="#resume">Resume</a>
-      <a href="#contact" class="nav-cta">Let’s talk <span>↗</span></a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#motion">Motion</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <button class="menu" id="menu" aria-label="Open navigation">Menu</button>
+    <div class="nav-tools">
+      <button class="sound-toggle" id="soundToggle" aria-label="Enable interface sound" aria-pressed="false"><i></i><span>Sound off</span></button>
+      <button class="menu" id="menu" aria-label="Open navigation"><b></b><b></b></button>
+    </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="hero-grid">
-        <div class="hero-copy reveal">
-          <div class="availability"><i></i> Available for graphic design projects</div>
-          <h1>Ideas made<br><span>visible.</span></h1>
-          <p class="hero-lead">Graphic Designer and Digital Content Specialist creating precise, memorable systems for brands, campaigns and events.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#work">Explore work <span>↓</span></a>
-            <a class="button button-glass" href="https://wa.me/message/KFHWBM3IJPDUC1" target="_blank" rel="noopener">WhatsApp <span>↗</span></a>
-          </div>
-          <div class="hero-meta">
-            <div><span>02+</span><small>Years experience</small></div>
-            <div><span>40+</span><small>Design packages</small></div>
-            <div><span>200+</span><small>Content assets</small></div>
-          </div>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid"></div>
+      <div class="hero-copy">
+        <div class="hero-kicker split-reveal"><span>Independent creative portfolio</span><i></i><span>2024—2026</span></div>
+        <h1 class="hero-title" aria-label="HELLO, I'M CHANDAN. I MAKE IDEAS VISIBLE.">
+          <span class="line"><span>HELLO, I'M CHANDAN.</span></span>
+          <span class="line outline"><span>I MAKE IDEAS</span></span>
+          <span class="line lime"><span>VISIBLE.</span></span>
+        </h1>
+        <div class="hero-bottom">
+          <p>Graphic Designer & Digital Content Specialist shaping clear, memorable visual communication.</p>
+          <a class="magnetic button button-lime" href="#work"><span>Explore my work</span><b>↓</b></a>
         </div>
+      </div>
 
-        <div class="hero-showcase" aria-label="Featured design showcase">
-          <div class="showcase-orbit orbit-one"></div>
-          <div class="showcase-orbit orbit-two"></div>
-          <div class="showcase-card showcase-main glass">
-            <img id="heroA" alt="Featured admissions campaign design">
-            <span class="showcase-index">01 / Admissions</span>
-          </div>
-          <div class="showcase-card showcase-side glass">
-            <img id="heroB" alt="Featured brand campaign design">
-          </div>
-          <div class="showcase-card showcase-small glass">
-            <img id="heroC" alt="Featured event design">
-          </div>
-          <div class="showcase-chip chip-one glass">Campaign</div>
-          <div class="showcase-chip chip-two glass">Print</div>
-        </div>
+      <div class="hero-stage" id="heroStage" aria-hidden="true">
+        <div class="stage-grid"></div>
+        <div class="metal-ring ring-a"></div>
+        <div class="metal-ring ring-b"></div>
+        <div class="chrome-sphere sphere-a"></div>
+        <div class="chrome-sphere sphere-b"></div>
+        <div class="poster poster-a"><img id="heroPosterA" alt=""><span>01 / Campaign</span></div>
+        <div class="poster poster-b"><img id="heroPosterB" alt=""><span>02 / Identity</span></div>
+        <div class="poster poster-c"><img id="heroPosterC" alt=""><span>03 / Event</span></div>
+        <div class="wire-sculpture"><i></i><i></i><i></i></div>
+        <div class="type-fragment fragment-a">FORM</div>
+        <div class="type-fragment fragment-b">IDEA</div>
       </div>
-      <div class="hero-footer">
-        <span>Bharatpur · Nepal</span>
-        <a href="#work">Scroll to explore <i></i></a>
-      </div>
+
+      <div class="availability"><i></i><span>Available for projects</span></div>
+      <div class="hero-index">CHN / 001</div>
     </section>
 
-    <div class="ticker">
-      <div class="ticker-track">
-        <span>Brand identity</span><i>✦</i><span>Campaign design</span><i>✦</i><span>Social media</span><i>✦</i><span>Print</span><i>✦</i>
-        <span>Brand identity</span><i>✦</i><span>Campaign design</span><i>✦</i><span>Social media</span><i>✦</i><span>Print</span><i>✦</i>
+    <div class="marquee" aria-label="Creative disciplines">
+      <div class="marquee-track">
+        <span>BRAND IDENTITY</span><i>✦</i><span>SOCIAL MEDIA</span><i>✦</i><span>PRINT</span><i>✦</i><span>MOTION</span><i>✦</i>
+        <span>BRAND IDENTITY</span><i>✦</i><span>SOCIAL MEDIA</span><i>✦</i><span>PRINT</span><i>✦</i><span>MOTION</span><i>✦</i>
       </div>
     </div>
 
-    <section class="section" id="work">
+    <section class="work-section" id="work">
       <div class="section-heading reveal">
-        <div>
-          <span class="eyebrow">01 / Selected work</span>
-          <h2>Work that<br>speaks clearly.</h2>
-        </div>
-        <p>Selected campaigns and visual systems shaped for real audiences across education, retail, hospitality and professional services.</p>
+        <div><span class="eyebrow">01 / Selected work</span><h2>Selected<br><em>objects</em>.</h2></div>
+        <p>All artwork is presented in full, with space to preserve its proportions and visual intent.</p>
       </div>
-      <div class="filter-row" id="filters" aria-label="Filter portfolio work"></div>
-      <div class="feature-panel glass" id="featurePanel" tabindex="0" aria-label="Featured design viewer">
-        <div class="feature-art" id="featureArt">
-          <img class="feature-image" id="featureImage" alt="Selected design">
+      <div class="filter-row" id="filters" aria-label="Portfolio category filters"></div>
+      <div class="work-grid" id="workGrid" aria-live="polite"></div>
+      <div class="work-controls">
+        <button class="round-control" id="prevProject" aria-label="Previous project">←</button>
+        <div class="project-count"><b id="projectIndex">01</b><span>/</span><span id="projectTotal">47</span></div>
+        <button class="round-control lime" id="nextProject" aria-label="Next project">→</button>
+      </div>
+    </section>
+
+    <section class="manifesto" id="about">
+      <div class="manifesto-index reveal">02 / About</div>
+      <h2 class="mask-text reveal">DESIGN IS A TOOL.</h2>
+      <h2 class="mask-text reveal"><span>CLARITY IS THE</span> <em>POINT.</em></h2>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>I’m <strong>Chandan Chaudhari</strong>, a Graphic Designer & Digital Content Specialist based in Bharatpur, Nepal.</p>
+          <p>I turn information, campaigns and brand ideas into visual systems that feel direct, consistent and memorable. My work connects design judgment with accurate content handling, publishing and reporting.</p>
         </div>
-        <div class="feature-copy">
-          <div class="feature-kicker"><span id="featureType">Design type</span><span class="feature-live"><i></i> Selected project</span></div>
-          <div class="feature-index" id="featureIndex">01 / 47</div>
-          <h3 id="featureTitle">Selected artwork</h3>
-          <p>Explore a curated piece through the complete collection.</p>
-          <a class="feature-client" id="featureClient" href="#clients">View client ↗</a>
-          <div class="feature-nav">
-            <button class="feature-arrow" id="featurePrev" aria-label="Previous design">←</button>
-            <div class="feature-page"><div class="feature-track"><i id="featureProgress"></i></div><span id="featurePageLabel">01 / 47</span></div>
-            <button class="feature-arrow feature-next" id="featureNext" aria-label="Next design">→</button>
-          </div>
+        <div class="skill-cloud reveal" aria-label="Skills">
+          <span>Graphic Design</span><span>Social Media</span><span>Digital Content</span><span>Video Editing</span><span>Canva</span><span>Microsoft Excel</span><span>LaTeX</span><span>Content Planning</span><span>Data Management</span>
         </div>
       </div>
     </section>
 
-    <section class="section section-clients" id="clients">
+    <section class="experience-section" id="experience">
       <div class="section-heading reveal">
-        <div>
-          <span class="eyebrow">02 / Client worlds</span>
-          <h2>Projects across<br>different industries.</h2>
-        </div>
-        <p>Each collection is organized by client and design format, keeping every project easy to browse on every screen.</p>
+        <div><span class="eyebrow">03 / Experience</span><h2>Working<br><em>record</em>.</h2></div>
+        <a class="button button-outline" href="documents/Chandan Chaudhari Resume.pdf" target="_blank" rel="noopener">Download résumé <b>↗</b></a>
       </div>
-      <div class="client-stack" id="clientStack"></div>
-    </section>
-
-    <section class="section profile-section" id="profile">
-      <div class="profile-layout">
-        <div class="profile-card glass reveal">
-          <span class="eyebrow">About / Chandan</span>
-          <h2>Design with purpose. Deliver with precision.</h2>
-          <p>With more than two years of experience across social media, digital publishing, design operations and data management, I turn complex information into polished, consistent communication.</p>
-          <div class="profile-tags">
-            <span>Brand visuals</span><span>Campaigns</span><span>Digital content</span><span>Data accuracy</span>
-          </div>
-        </div>
-        <div class="profile-stats reveal">
-          <div class="stat-card glass"><strong>99.9%</strong><span>Content accuracy</span></div>
-          <div class="stat-card glass"><strong>500+</strong><span>Pages processed</span></div>
-          <div class="stat-card glass"><strong>100+</strong><span>PDFs converted</span></div>
-          <div class="stat-card glass"><strong>200+</strong><span>Posts reviewed</span></div>
-        </div>
+      <div class="timeline">
+        <article class="timeline-item reveal"><div class="timeline-date">2026<br><span>Mar—May</span></div><div class="timeline-main"><span>01</span><h3>Social Media Handler</h3><h4>Onyx Education Consultancy Pvt. Ltd. · Kathmandu</h4><p>Student data, engagement metrics, inquiry verification and enrollment reporting.</p></div></article>
+        <article class="timeline-item reveal"><div class="timeline-date">2025—26<br><span>Aug—Feb</span></div><div class="timeline-main"><span>02</span><h3>Digital Content Specialist</h3><h4>Tech Yatra Pvt. Ltd. · Chitwan</h4><p>Converted 100+ documents, managed social content and reviewed design packages for 40+ clients.</p></div></article>
+        <article class="timeline-item reveal"><div class="timeline-date">2024—25<br><span>Dec—Jul</span></div><div class="timeline-main"><span>03</span><h3>Data Entry Specialist</h3><h4>Whitehouse Education Zone · Chitwan</h4><p>Processed 500+ pages with 99.9% accuracy and created structured Excel and LaTeX reports.</p></div></article>
+        <article class="timeline-item reveal"><div class="timeline-date">2023—24<br><span>Dec—Nov</span></div><div class="timeline-main"><span>04</span><h3>Social Media Manager</h3><h4>Whitehouse Education Zone · Chitwan</h4><p>Daily publishing, monthly reporting, media review and account support across social channels.</p></div></article>
+      </div>
+      <div class="education-row reveal">
+        <div><span>Education</span><h3>Bachelor in Information Technology & Management</h3><p>Aarambha College · 2026—Present</p></div>
+        <div><span>School Leaving Certificate</span><h3>National Academy of Science & Technology</h3><p>Kailali · 2023</p></div>
+        <div><span>Certification</span><h3>Graphic Design Essentials</h3><p>Work Smarter with AI — Google</p></div>
       </div>
     </section>
 
-    <section class="section resume-section" id="resume">
-      <div class="resume-heading reveal">
-        <div>
-          <span class="eyebrow">03 / Digital résumé</span>
-          <h2>Experience at<br>a glance.</h2>
-        </div>
-        <a class="button button-primary" href="documents/Chandan Chaudhari Resume.pdf" target="_blank" rel="noopener">Download PDF <span>↗</span></a>
-      </div>
-
-      <div class="resume-layout">
-        <aside class="resume-sidebar glass reveal">
-          <div class="resume-name">Chandan<br><span>Chaudhari</span></div>
-          <div class="resume-role">Graphic Designer<br>Digital Content Specialist</div>
-          <div class="resume-sidebar-block">
-            <h3>Contact</h3>
-            <a href="tel:+9779812662292">+977-9812662292</a>
-            <a href="mailto:chandan@whitehouse.com.np">chandan@whitehouse.com.np</a>
-            <a href="mailto:jaiswalc064@gmail.com">jaiswalc064@gmail.com</a>
-            <span>Bharatpur-10, Chitwan</span>
-          </div>
-          <div class="resume-sidebar-block">
-            <h3>Core skills</h3>
-            <div class="skill-list">
-              <span>Graphic Design</span><span>Data Entry</span><span>Microsoft Excel</span><span>Meta Business Suite</span><span>Canva</span><span>LaTeX</span><span>Video Editing</span><span>Content Planning</span>
-            </div>
-          </div>
-          <div class="resume-sidebar-block">
-            <h3>Languages</h3>
-            <p>Nepali · Native<br>English · Advanced writing<br>Hindi · Advanced speaking</p>
-          </div>
-        </aside>
-
-        <div class="resume-timeline reveal">
-          <article class="resume-item">
-            <div class="resume-date">Mar 2026 — May 2026</div>
-            <div><h3>Social Media Handler</h3><h4>Onyx Education Consultancy Pvt. Ltd. · Kathmandu</h4><p>Student data, engagement metrics, inquiry verification and enrollment reporting.</p></div>
-          </article>
-          <article class="resume-item">
-            <div class="resume-date">Aug 2025 — Feb 2026</div>
-            <div><h3>Digital Content Specialist</h3><h4>Tech Yatra Pvt. Ltd. · Chitwan</h4><p>Converted 100+ documents, managed social content and reviewed design packages for 40+ clients.</p></div>
-          </article>
-          <article class="resume-item">
-            <div class="resume-date">Dec 2024 — Jul 2025</div>
-            <div><h3>Data Entry Specialist</h3><h4>Whitehouse Education Zone · Chitwan</h4><p>Processed 500+ pages with 99.9% accuracy and created structured Excel and LaTeX reports.</p></div>
-          </article>
-          <article class="resume-item">
-            <div class="resume-date">Dec 2023 — Nov 2024</div>
-            <div><h3>Social Media Manager</h3><h4>Whitehouse Education Zone · Chitwan</h4><p>Managed daily publishing, monthly reporting, media review and account support.</p></div>
-          </article>
-          <article class="resume-item education">
-            <div class="resume-date">2026 — Present</div>
-            <div><h3>Bachelor in IT & Management</h3><h4>Aarambha College · Bharatpur</h4></div>
-          </article>
-        </div>
-      </div>
+    <section class="motion-section" id="motion">
+      <div class="motion-heading reveal"><span class="eyebrow">04 / Motion</span><h2>IN MOTION</h2></div>
+      <div class="motion-track" id="motionTrack"></div>
     </section>
 
-    <section class="section motion-section" id="motion">
-      <div class="section-heading reveal">
-        <div><span class="eyebrow">04 / Motion</span><h2>Motion with<br>momentum.</h2></div>
-        <p>Short promotional pieces for digital channels.</p>
+    <section class="contact-section" id="contact">
+      <div class="contact-top reveal"><span class="eyebrow">05 / Contact</span><p>Bharatpur-10, Kamana Chowk, Nepal</p></div>
+      <h2 class="contact-title mask-text reveal">HAVE AN IDEA?</h2>
+      <h2 class="contact-title lime mask-text reveal">LET'S MAKE IT REAL.</h2>
+      <div class="contact-grid">
+        <a class="contact-email magnetic" href="mailto:chandan@whitehouse.com.np"><span>Email</span><strong>chandan@whitehouse.com.np <b>↗</b></strong></a>
+        <a class="contact-whatsapp magnetic" href="https://wa.me/message/KFHWBM3IJPDUC1" target="_blank" rel="noopener"><span>WhatsApp</span><strong>+977-9812662292 <b>↗</b></strong></a>
       </div>
-      <div class="motion-grid" id="motionGrid"></div>
-    </section>
-
-    <section class="section contact-section" id="contact">
-      <div class="contact-card glass reveal">
-        <div>
-          <span class="eyebrow">05 / Start a conversation</span>
-          <h2>Have a project<br>in mind?</h2>
-        </div>
-        <div class="contact-actions">
-          <a class="button button-primary" href="https://wa.me/message/KFHWBM3IJPDUC1" target="_blank" rel="noopener">Chat on WhatsApp <span>↗</span></a>
-          <a class="contact-link" href="mailto:chandan@whitehouse.com.np">chandan@whitehouse.com.np</a>
-          <a class="contact-link" href="tel:+9779812662292">+977-9812662292</a>
-          <span class="contact-link">Bharatpur-10, Kamana Chowk</span>
-        </div>
+      <div class="social-row">
+        <span>Social profiles</span>
+        <div class="social-placeholder" aria-label="Instagram URL not available">Instagram <small>URL needed</small></div>
+        <div class="social-placeholder" aria-label="Facebook URL not available">Facebook <small>URL needed</small></div>
       </div>
+      <p class="final-line">LET'S CREATE SOMETHING WORTH REMEMBERING.</p>
     </section>
   </main>
 
-  <footer class="footer">
-    <a class="brand" href="#top"><span class="brand-mark">CC</span><span class="brand-name">Chandan<br><b>Chaudhari</b></span></a>
-    <span>Graphic Designer · Nepal</span>
-    <a href="#top">Back to top ↑</a>
+  <footer>
+    <a class="wordmark" href="#home"><b>CHANDAN</b><sup>®</sup></a>
+    <p>Graphic Designer & Digital Content Specialist.</p>
+    <a href="#home" class="back-top">Back to top ↑</a>
   </footer>
 
-  <script id="portfolio-data" type="application/json">
-[
-{"client":"Admissions Designs","category":"Admissions","title":"Admission","src":"assets/images/01_Admissions_Designs/Admission.jpg","clientKey":"01_Admissions_Designs"},
-{"client":"Admissions Designs","category":"Admissions","title":"Admission Open","src":"assets/images/01_Admissions_Designs/Admission_Open.jpg","clientKey":"01_Admissions_Designs"},
-{"client":"Admissions Designs","category":"Admissions","title":"College","src":"assets/images/01_Admissions_Designs/College.jpg","clientKey":"01_Admissions_Designs"},
-{"client":"Admissions Designs","category":"Admissions","title":"Montessori","src":"assets/images/01_Admissions_Designs/Montessori.jpg","clientKey":"01_Admissions_Designs"},
-{"client":"Admissions Designs","category":"Admissions","title":"Multi Facility College","src":"assets/images/01_Admissions_Designs/Multi_Facility_College.jpg","clientKey":"01_Admissions_Designs"},
-{"client":"Admissions Designs","category":"Admissions","title":"Playgroup Admission","src":"assets/images/01_Admissions_Designs/Playgroup_Admission.jpg","clientKey":"01_Admissions_Designs"},
-{"client":"ONYX Education Consultancy","category":"Social Media Campaigns","title":"IELTS Band Enrollment Promotion","src":"assets/images/01_ONYX_Education_Consultancy/01_Social_Media_Campaigns/IELTS_Band_Enrollment_Promotion.jpg","clientKey":"01_ONYX_Education_Consultancy"},
-{"client":"ONYX Education Consultancy","category":"Social Media Campaigns","title":"IELTS Mock Test Benefits Post","src":"assets/images/01_ONYX_Education_Consultancy/01_Social_Media_Campaigns/IELTS_Mock_Test_Benefits_Post.jpg","clientKey":"01_ONYX_Education_Consultancy"},
-{"client":"ONYX Education Consultancy","category":"Social Media Campaigns","title":"IELTS Mock Test Enrollment Post","src":"assets/images/01_ONYX_Education_Consultancy/01_Social_Media_Campaigns/IELTS_Mock_Test_Enrollment_Post.jpg","clientKey":"01_ONYX_Education_Consultancy"},
-{"client":"ONYX Education Consultancy","category":"Social Media Campaigns","title":"Malta Study Abroad Promotion","src":"assets/images/01_ONYX_Education_Consultancy/01_Social_Media_Campaigns/Malta_Study_Abroad_Promotion.jpg","clientKey":"01_ONYX_Education_Consultancy"},
-{"client":"ONYX Education Consultancy","category":"Social Media Campaigns","title":"South Korea Study Requirements Post","src":"assets/images/01_ONYX_Education_Consultancy/01_Social_Media_Campaigns/South_Korea_Study_Requirements_Post.jpg","clientKey":"01_ONYX_Education_Consultancy"},
-{"client":"ONYX Education Consultancy","category":"Social Media Campaigns","title":"Study Destination Consultation Post","src":"assets/images/01_ONYX_Education_Consultancy/01_Social_Media_Campaigns/Study_Destination_Consultation_Post.jpg","clientKey":"01_ONYX_Education_Consultancy"},
-{"client":"ONYX Education Consultancy","category":"Prospectus","title":"Prospectus Page 01","src":"assets/images/01_ONYX_Education_Consultancy/02_Prospectus/Prospectus_Page_01.jpg","clientKey":"01_ONYX_Education_Consultancy"},
-{"client":"ONYX Education Consultancy","category":"Prospectus","title":"Prospectus Page 02","src":"assets/images/01_ONYX_Education_Consultancy/02_Prospectus/Prospectus_Page_02.jpg","clientKey":"01_ONYX_Education_Consultancy"},
-{"client":"ONYX Education Consultancy","category":"Prospectus","title":"Prospectus Page 03","src":"assets/images/01_ONYX_Education_Consultancy/02_Prospectus/Prospectus_Page_03.jpg","clientKey":"01_ONYX_Education_Consultancy"},
-{"client":"ONYX Education Consultancy","category":"Prospectus","title":"Prospectus Page 04","src":"assets/images/01_ONYX_Education_Consultancy/02_Prospectus/Prospectus_Page_04.jpg","clientKey":"01_ONYX_Education_Consultancy"},
-{"client":"ONYX Education Consultancy","category":"Prospectus","title":"Prospectus Page 05","src":"assets/images/01_ONYX_Education_Consultancy/02_Prospectus/Prospectus_Page_05.jpg","clientKey":"01_ONYX_Education_Consultancy"},
-{"client":"ONYX Education Consultancy","category":"Prospectus","title":"Prospectus Page 06","src":"assets/images/01_ONYX_Education_Consultancy/02_Prospectus/Prospectus_Page_06.jpg","clientKey":"01_ONYX_Education_Consultancy"},
-{"client":"ONYX Education Consultancy","category":"Prospectus","title":"Prospectus Page 07","src":"assets/images/01_ONYX_Education_Consultancy/02_Prospectus/Prospectus_Page_07.jpg","clientKey":"01_ONYX_Education_Consultancy"},
-{"client":"ONYX Education Consultancy","category":"Prospectus","title":"Prospectus Page 08","src":"assets/images/01_ONYX_Education_Consultancy/02_Prospectus/Prospectus_Page_08.jpg","clientKey":"01_ONYX_Education_Consultancy"},
-{"client":"ONYX Education Consultancy","category":"Prospectus","title":"Prospectus Page 09","src":"assets/images/01_ONYX_Education_Consultancy/02_Prospectus/Prospectus_Page_09.jpg","clientKey":"01_ONYX_Education_Consultancy"},
-{"client":"Express Mobile","category":"Product Advertising","title":"AUN A1 Projector Feature Poster","src":"assets/images/02_Express_Mobile/01_Product_Advertising/AUN_A1_Projector_Feature_Poster.jpg","clientKey":"02_Express_Mobile"},
-{"client":"Express Mobile","category":"Product Advertising","title":"AUN A45 Projector Product Poster","src":"assets/images/02_Express_Mobile/01_Product_Advertising/AUN_A45_Projector_Product_Poster.jpg","clientKey":"02_Express_Mobile"},
-{"client":"Express Mobile","category":"Product Advertising","title":"CY4301 Projector World Cup Promotion","src":"assets/images/02_Express_Mobile/01_Product_Advertising/CY4301_Projector_World_Cup_Promotion.jpg","clientKey":"02_Express_Mobile"},
-{"client":"Express Mobile","category":"Product Advertising","title":"Gaming Projector Product Ad","src":"assets/images/02_Express_Mobile/01_Product_Advertising/Gaming_Projector_Product_Ad.jpg","clientKey":"02_Express_Mobile"},
-{"client":"Express Mobile","category":"Product Advertising","title":"HY300 Projector World Cup Promotion","src":"assets/images/02_Express_Mobile/01_Product_Advertising/HY300_Projector_World_Cup_Promotion.jpg","clientKey":"02_Express_Mobile"},
-{"client":"Express Mobile","category":"Product Advertising","title":"HY310 Projector Big Screen Promotion","src":"assets/images/02_Express_Mobile/01_Product_Advertising/HY310_Projector_Big_Screen_Promotion.jpg","clientKey":"02_Express_Mobile"},
-{"client":"Express Mobile","category":"Product Advertising","title":"HY320 Projector Product Promotion","src":"assets/images/02_Express_Mobile/01_Product_Advertising/HY320_Projector_Product_Promotion.jpg","clientKey":"02_Express_Mobile"},
-{"client":"Express Mobile","category":"Product Advertising","title":"Smile CY4012 Projector World Cup Promotion","src":"assets/images/02_Express_Mobile/01_Product_Advertising/Smile_CY4012_Projector_World_Cup_Promotion.jpg","clientKey":"02_Express_Mobile"},
-{"client":"Chitwan School of Fashion","category":"Event Campaign","title":"Styling Project Event Lineup","src":"assets/images/03_Chitwan_School_of_Fashion/01_Event_Campaign/Styling_Project_Event_Lineup.jpg","clientKey":"03_Chitwan_School_of_Fashion"},
-{"client":"Chitwan School of Fashion","category":"Event Campaign","title":"Styling Project Group Campaign","src":"assets/images/03_Chitwan_School_of_Fashion/01_Event_Campaign/Styling_Project_Group_Campaign.jpg","clientKey":"03_Chitwan_School_of_Fashion"},
-{"client":"Chitwan School of Fashion","category":"Event Campaign","title":"Styling Project Model Casting Call","src":"assets/images/03_Chitwan_School_of_Fashion/01_Event_Campaign/Styling_Project_Model_Casting_Call.jpg","clientKey":"03_Chitwan_School_of_Fashion"},
-{"client":"Chitwan School of Fashion","category":"Event Campaign","title":"Styling Project Model Lineup","src":"assets/images/03_Chitwan_School_of_Fashion/01_Event_Campaign/Styling_Project_Lineup.jpg","clientKey":"03_Chitwan_School_of_Fashion"},
-{"client":"C Kabita and Associates","category":"Staff ID Cards","title":"Staff ID Dipen Das Tharu","src":"assets/images/04_C_Kabita_and_Associates/01_Staff_ID_Cards/Staff_ID_Dipen_Das_Tharu.jpg","clientKey":"04_C_Kabita_and_Associates"},
-{"client":"C Kabita and Associates","category":"Recognition Posts","title":"Professional Qualification Congratulations Dipraj Regmi","src":"assets/images/04_C_Kabita_and_Associates/02_Recognition_Posts/Professional_Qualification_Congratulations_Dipraj_Regmi.jpg","clientKey":"04_C_Kabita_and_Associates"},
-{"client":"Bantha Cleaning","category":"Service Promotions","title":"Cleaning Service Seasonal Offer","src":"assets/images/05_Bantha_Cleaning/01_Service_Promotions/Cleaning_Service_Seasonal_Offer.jpg","clientKey":"05_Bantha_Cleaning"},
-{"client":"Tharu Community Lodge","category":"Hospitality Promotions","title":"Authentic Tharu Hospitality Experience","src":"assets/images/06_Tharu_Community_Lodge/01_Hospitality_Promotions/Authentic_Tharu_Hospitality_Experience.jpg","clientKey":"06_Tharu_Community_Lodge"},
-{"client":"Rainbow Flower","category":"Service Promotions","title":"Event Organizer Services Poster","src":"assets/images/07_Rainbow_Flower/01_Service_Promotions/Event_Organizer_Services_Poster.jpg","clientKey":"07_Rainbow_Flower"},
-{"client":"Aarambha College","category":"Carnival 2026","title":"Carnival 2026 Event Announcement","src":"assets/images/08_Aarambha_College/01_Carnival_2026/Carnival_2026_Event_Announcement.jpg","clientKey":"08_Aarambha_College"},
-{"client":"Additional Creative","category":"Birthday Celebration","title":"Birthday Celebration Portrait Post","src":"assets/images/10_Additional_Creative/01_Birthday_Celebration/Birthday_Celebration_Portrait_Post.jpg","clientKey":"10_Additional_Creative"}
-]
-  </script>
-  <script src="app.js?v=deziner-9"></script>
+  <dialog class="project-modal" id="projectModal" aria-label="Project preview">
+    <button class="modal-close" id="modalClose" aria-label="Close project preview">Close ×</button>
+    <button class="modal-prev" id="modalPrev" aria-label="Previous project">←</button>
+    <div class="modal-media"><img id="modalImage" alt=""></div>
+    <div class="modal-info"><span id="modalCategory"></span><h2 id="modalTitle"></h2><p id="modalClient"></p></div>
+    <button class="modal-next" id="modalNext" aria-label="Next project">→</button>
+  </dialog>
+
+  <script src="app.js?v=studio-1"></script>
 </body>
 </html>
