@@ -77,7 +77,13 @@
     soundToggle.setAttribute('aria-label',audioEnabled?'Disable interface sound':'Enable interface sound');
     if(audioEnabled)tone(260,.08);
   });
-  document.querySelectorAll('a,button').forEach(element=>element.addEventListener('click',()=>tone(210,.025)));
+  document.querySelectorAll('a,button').forEach(element=>{
+    element.addEventListener('pointerenter',()=>{if(element.matches('a,button'))tone(170,.018)});
+    element.addEventListener('click',()=>{
+      const social=element.classList.contains('social-link');
+      tone(social?320:210,.028);
+    });
+  });
 
   if(!reduced&&!touch){
     document.querySelectorAll('.magnetic').forEach(element=>{
