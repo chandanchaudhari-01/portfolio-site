@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0A0A0A">
-  <title>CHANDAN® — Design in Motion</title>
-  <meta name="description" content="Graphic Designer and Digital Content Specialist portfolio by Chandan Chaudhari.">
-  <meta property="og:title" content="CHANDAN® — Design in Motion">
-  <meta property="og:description" content="Ideas, campaigns and visual systems by Chandan Chaudhari.">
+  <meta name="theme-color" content="#123B70">
+  <title>CHANDAN® — Graphic Designer & Digital Content Specialist</title>
+  <meta name="description" content="Selected graphic design, campaign, print and digital content work by Chandan Chaudhari.">
+  <meta property="og:title" content="CHANDAN® — Creative Thinking. Visual Impact.">
+  <meta property="og:description" content="Graphic design and digital content portfolio of Chandan Chaudhari.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chandanchaudhari-01.github.io/portfolio-site/">
-  <link rel="stylesheet" href="styles.css?v=studio-1">
+  <link rel="stylesheet" href="styles.css?v=blue-1">
 </head>
 <body>
-  <div class="page-loader" id="pageLoader" aria-hidden="true"><div class="loader-mark">CC®</div><div class="loader-line"><i></i></div></div>
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="loader-lockup"><b>CHANDAN</b><sup>®</sup></div>
+    <div class="loader-track"><i></i></div>
+  </div>
   <div class="cursor" id="cursor"><span id="cursorLabel">View</span></div>
   <div class="cursor-dot"></div>
   <div class="progress" id="progress"></div>
@@ -28,97 +31,105 @@
       <a href="#motion">Motion</a>
       <a href="#contact">Contact</a>
     </nav>
-    <div class="nav-tools">
-      <button class="sound-toggle" id="soundToggle" aria-label="Enable interface sound" aria-pressed="false"><i></i><span>Sound off</span></button>
+    <div class="nav-actions">
+      <button class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="Enable interface sound"><i></i><span>Sound off</span></button>
       <button class="menu" id="menu" aria-label="Open navigation"><b></b><b></b></button>
     </div>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-grid"></div>
-      <div class="hero-copy">
-        <div class="hero-kicker split-reveal"><span>Independent creative portfolio</span><i></i><span>2024—2026</span></div>
-        <h1 class="hero-title" aria-label="HELLO, I'M CHANDAN. I MAKE IDEAS VISIBLE.">
-          <span class="line"><span>HELLO, I'M CHANDAN.</span></span>
-          <span class="line outline"><span>I MAKE IDEAS</span></span>
-          <span class="line lime"><span>VISIBLE.</span></span>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-main">
+        <div class="availability"><i></i> Available for projects</div>
+        <div class="hero-kicker"><span>Graphic Designer</span><i></i><span>Bharatpur, Nepal</span></div>
+        <h1 class="hero-title" aria-label="Creative thinking. Visual impact.">
+          <span class="title-line"><span>CREATIVE</span></span>
+          <span class="title-line"><span>THINKING.</span></span>
+          <span class="title-line accent"><span>VISUAL IMPACT.</span></span>
         </h1>
         <div class="hero-bottom">
-          <p>Graphic Designer & Digital Content Specialist shaping clear, memorable visual communication.</p>
-          <a class="magnetic button button-lime" href="#work"><span>Explore my work</span><b>↓</b></a>
+          <p>I transform ideas into meaningful visual experiences through graphic design, digital content and creative communication.</p>
+          <div class="hero-actions">
+            <a class="button primary magnetic" href="#work"><span>Selected work</span><b>↓</b></a>
+            <a class="button secondary magnetic" href="#about"><span>About me</span><b>↗</b></a>
+          </div>
         </div>
       </div>
-
-      <div class="hero-stage" id="heroStage" aria-hidden="true">
-        <div class="stage-grid"></div>
-        <div class="metal-ring ring-a"></div>
-        <div class="metal-ring ring-b"></div>
-        <div class="chrome-sphere sphere-a"></div>
-        <div class="chrome-sphere sphere-b"></div>
-        <div class="poster poster-a"><img id="heroPosterA" alt=""><span>01 / Campaign</span></div>
-        <div class="poster poster-b"><img id="heroPosterB" alt=""><span>02 / Identity</span></div>
-        <div class="poster poster-c"><img id="heroPosterC" alt=""><span>03 / Event</span></div>
-        <div class="wire-sculpture"><i></i><i></i><i></i></div>
-        <div class="type-fragment fragment-a">FORM</div>
-        <div class="type-fragment fragment-b">IDEA</div>
+      <div class="hero-art" id="heroArt" aria-hidden="true">
+        <div class="art-frame frame-main"><img id="heroPosterA" alt=""><span>01 / Admissions</span></div>
+        <div class="art-frame frame-side"><img id="heroPosterB" alt=""><span>02 / Campaign</span></div>
+        <div class="art-frame frame-detail"><img id="heroPosterC" alt=""><span>03 / Graphic</span></div>
+        <div class="blue-orbit orbit-one"></div>
+        <div class="blue-orbit orbit-two"></div>
+        <div class="graphic-ring"></div>
+        <div class="hero-sphere"></div>
+        <div class="type-disc">CHANDAN® / CC / 2026 /</div>
       </div>
-
-      <div class="availability"><i></i><span>Available for projects</span></div>
-      <div class="hero-index">CHN / 001</div>
+      <div class="hero-footer"><span>CHANDAN CHAUDHARI</span><span>CHN / 001</span></div>
     </section>
 
-    <div class="marquee" aria-label="Creative disciplines">
-      <div class="marquee-track">
-        <span>BRAND IDENTITY</span><i>✦</i><span>SOCIAL MEDIA</span><i>✦</i><span>PRINT</span><i>✦</i><span>MOTION</span><i>✦</i>
-        <span>BRAND IDENTITY</span><i>✦</i><span>SOCIAL MEDIA</span><i>✦</i><span>PRINT</span><i>✦</i><span>MOTION</span><i>✦</i>
+    <div class="discipline-bar" aria-label="Creative disciplines">
+      <div class="discipline-track">
+        <span>VISUAL COMMUNICATION</span><i>✦</i><span>BRAND IDENTITY</span><i>✦</i><span>GRAPHIC DESIGN</span><i>✦</i><span>DIGITAL CONTENT</span><i>✦</i>
+        <span>VISUAL COMMUNICATION</span><i>✦</i><span>BRAND IDENTITY</span><i>✦</i><span>GRAPHIC DESIGN</span><i>✦</i><span>DIGITAL CONTENT</span><i>✦</i>
       </div>
     </div>
 
     <section class="work-section" id="work">
       <div class="section-heading reveal">
-        <div><span class="eyebrow">01 / Selected work</span><h2>Selected<br><em>objects</em>.</h2></div>
-        <p>All artwork is presented in full, with space to preserve its proportions and visual intent.</p>
+        <div><span class="eyebrow">01 / Selected work</span><h2>Work with<br><em>purpose.</em></h2></div>
+        <p>An active catalogue of 47 genuine design pieces. Every artwork is shown uncropped and is available in a full-screen preview.</p>
       </div>
       <div class="filter-row" id="filters" aria-label="Portfolio category filters"></div>
       <div class="work-grid" id="workGrid" aria-live="polite"></div>
       <div class="work-controls">
         <button class="round-control" id="prevProject" aria-label="Previous project">←</button>
         <div class="project-count"><b id="projectIndex">01</b><span>/</span><span id="projectTotal">47</span></div>
-        <button class="round-control lime" id="nextProject" aria-label="Next project">→</button>
+        <button class="round-control royal" id="nextProject" aria-label="Next project">→</button>
       </div>
     </section>
 
-    <section class="manifesto" id="about">
-      <div class="manifesto-index reveal">02 / About</div>
-      <h2 class="mask-text reveal">DESIGN IS A TOOL.</h2>
-      <h2 class="mask-text reveal"><span>CLARITY IS THE</span> <em>POINT.</em></h2>
+    <section class="about-section" id="about">
+      <div class="about-index reveal">02 / About</div>
+      <div class="about-statement">
+        <h2 class="mask-text reveal">DESIGN SHOULD</h2>
+        <h2 class="mask-text reveal"><span>MAKE COMPLEX IDEAS</span> <em>FEEL CLEAR.</em></h2>
+      </div>
       <div class="about-grid">
         <div class="about-copy reveal">
-          <p>I’m <strong>Chandan Chaudhari</strong>, a Graphic Designer & Digital Content Specialist based in Bharatpur, Nepal.</p>
-          <p>I turn information, campaigns and brand ideas into visual systems that feel direct, consistent and memorable. My work connects design judgment with accurate content handling, publishing and reporting.</p>
+          <p>I’m <strong>Chandan Chaudhari</strong>, a Graphic Designer and Digital Content Specialist based in Bharatpur, Nepal.</p>
+          <p>My approach combines visual judgment with accurate content operations: campaign design, social media, print, digital publishing and large-volume document handling.</p>
         </div>
-        <div class="skill-cloud reveal" aria-label="Skills">
-          <span>Graphic Design</span><span>Social Media</span><span>Digital Content</span><span>Video Editing</span><span>Canva</span><span>Microsoft Excel</span><span>LaTeX</span><span>Content Planning</span><span>Data Management</span>
+        <div class="skill-grid reveal" aria-label="Professional capabilities">
+          <span>Graphic Design</span>
+          <span>Social Media Management</span>
+          <span>Digital Content</span>
+          <span>Video Editing</span>
+          <span>Canva</span>
+          <span>Microsoft Excel</span>
+          <span>LaTeX</span>
+          <span>Content Planning</span>
+          <span>Data Management</span>
         </div>
       </div>
     </section>
 
     <section class="experience-section" id="experience">
       <div class="section-heading reveal">
-        <div><span class="eyebrow">03 / Experience</span><h2>Working<br><em>record</em>.</h2></div>
-        <a class="button button-outline" href="documents/Chandan Chaudhari Resume.pdf" target="_blank" rel="noopener">Download résumé <b>↗</b></a>
+        <div><span class="eyebrow">03 / Experience</span><h2>Working<br><em>record.</em></h2></div>
+        <a class="button outline magnetic" href="documents/Chandan Chaudhari Resume.pdf" target="_blank" rel="noopener"><span>Download résumé</span><b>↗</b></a>
       </div>
       <div class="timeline">
-        <article class="timeline-item reveal"><div class="timeline-date">2026<br><span>Mar—May</span></div><div class="timeline-main"><span>01</span><h3>Social Media Handler</h3><h4>Onyx Education Consultancy Pvt. Ltd. · Kathmandu</h4><p>Student data, engagement metrics, inquiry verification and enrollment reporting.</p></div></article>
-        <article class="timeline-item reveal"><div class="timeline-date">2025—26<br><span>Aug—Feb</span></div><div class="timeline-main"><span>02</span><h3>Digital Content Specialist</h3><h4>Tech Yatra Pvt. Ltd. · Chitwan</h4><p>Converted 100+ documents, managed social content and reviewed design packages for 40+ clients.</p></div></article>
-        <article class="timeline-item reveal"><div class="timeline-date">2024—25<br><span>Dec—Jul</span></div><div class="timeline-main"><span>03</span><h3>Data Entry Specialist</h3><h4>Whitehouse Education Zone · Chitwan</h4><p>Processed 500+ pages with 99.9% accuracy and created structured Excel and LaTeX reports.</p></div></article>
-        <article class="timeline-item reveal"><div class="timeline-date">2023—24<br><span>Dec—Nov</span></div><div class="timeline-main"><span>04</span><h3>Social Media Manager</h3><h4>Whitehouse Education Zone · Chitwan</h4><p>Daily publishing, monthly reporting, media review and account support across social channels.</p></div></article>
+        <article class="timeline-item reveal"><div class="timeline-date"><b>2026</b><span>Mar—May</span></div><div class="timeline-main"><i>01</i><h3>Social Media Handler</h3><h4>Onyx Education Consultancy Pvt. Ltd. · Kathmandu</h4><p>Entered student data and engagement metrics, verified inquiries and supported reports covering enrollment potential and market growth.</p></div></article>
+        <article class="timeline-item reveal"><div class="timeline-date"><b>2025—26</b><span>Aug—Feb</span></div><div class="timeline-main"><i>02</i><h3>Digital Content Specialist</h3><h4>Tech Yatra Pvt. Ltd. · Chitwan</h4><p>Converted 100+ PDF and image files, scheduled content, reviewed design packages for 40+ clients and prepared event documentation.</p></div></article>
+        <article class="timeline-item reveal"><div class="timeline-date"><b>2024—25</b><span>Dec—Jul</span></div><div class="timeline-main"><i>03</i><h3>Data Entry Specialist</h3><h4>Whitehouse Education Zone · Chitwan</h4><p>Entered 500+ pages of PDF content into Excel and LaTeX with 99.9% accuracy and prepared institutional reports.</p></div></article>
+        <article class="timeline-item reveal"><div class="timeline-date"><b>2023—24</b><span>Dec—Nov</span></div><div class="timeline-main"><i>04</i><h3>Social Media Manager</h3><h4>Whitehouse Education Zone · Chitwan</h4><p>Tracked metrics, published daily content, reviewed 200+ posts and media assets and supported account security.</p></div></article>
       </div>
-      <div class="education-row reveal">
-        <div><span>Education</span><h3>Bachelor in Information Technology & Management</h3><p>Aarambha College · 2026—Present</p></div>
-        <div><span>School Leaving Certificate</span><h3>National Academy of Science & Technology</h3><p>Kailali · 2023</p></div>
-        <div><span>Certification</span><h3>Graphic Design Essentials</h3><p>Work Smarter with AI — Google</p></div>
+      <div class="education-grid reveal">
+        <article><span>Education / 2026—Present</span><h3>Bachelor in Information Technology & Management</h3><p>Aarambha College, Bharatpur</p></article>
+        <article><span>Education / 2023</span><h3>School Leaving Certificate</h3><p>National Academy of Science and Technology, Kailali</p></article>
+        <article><span>Certifications</span><h3>Graphic Design Essentials</h3><p>Work Smarter with AI — Google</p></article>
       </div>
     </section>
 
@@ -130,15 +141,15 @@
     <section class="contact-section" id="contact">
       <div class="contact-top reveal"><span class="eyebrow">05 / Contact</span><p>Bharatpur-10, Kamana Chowk, Nepal</p></div>
       <h2 class="contact-title mask-text reveal">HAVE AN IDEA?</h2>
-      <h2 class="contact-title lime mask-text reveal">LET'S MAKE IT REAL.</h2>
+      <h2 class="contact-title blue mask-text reveal">LET'S MAKE IT REAL.</h2>
       <div class="contact-grid">
-        <a class="contact-email magnetic" href="mailto:chandan@whitehouse.com.np"><span>Email</span><strong>chandan@whitehouse.com.np <b>↗</b></strong></a>
-        <a class="contact-whatsapp magnetic" href="https://wa.me/message/KFHWBM3IJPDUC1" target="_blank" rel="noopener"><span>WhatsApp</span><strong>+977-9812662292 <b>↗</b></strong></a>
+        <a class="contact-card magnetic" href="mailto:chandan@whitehouse.com.np"><span>Email</span><strong>chandan@whitehouse.com.np</strong><b>↗</b></a>
+        <a class="contact-card magnetic" href="https://wa.me/message/KFHWBM3IJPDUC1" target="_blank" rel="noopener"><span>WhatsApp</span><strong>+977-9812662292</strong><b>↗</b></a>
       </div>
-      <div class="social-row">
+      <div class="social-grid">
         <span>Social profiles</span>
-        <div class="social-placeholder" aria-label="Instagram URL not available">Instagram <small>URL needed</small></div>
-        <div class="social-placeholder" aria-label="Facebook URL not available">Facebook <small>URL needed</small></div>
+        <a href="https://www.facebook.com/chandan.chaudhari.421752" target="_blank" rel="noopener"><b>Facebook</b><i>↗</i></a>
+        <span class="social-pending" aria-label="Instagram profile URL needed"><b>Instagram</b><i>URL needed</i></span>
       </div>
       <p class="final-line">LET'S CREATE SOMETHING WORTH REMEMBERING.</p>
     </section>
@@ -147,7 +158,7 @@
   <footer>
     <a class="wordmark" href="#home"><b>CHANDAN</b><sup>®</sup></a>
     <p>Graphic Designer & Digital Content Specialist.</p>
-    <a href="#home" class="back-top">Back to top ↑</a>
+    <a class="back-top" href="#home">Back to top ↑</a>
   </footer>
 
   <dialog class="project-modal" id="projectModal" aria-label="Project preview">
@@ -158,6 +169,6 @@
     <button class="modal-next" id="modalNext" aria-label="Next project">→</button>
   </dialog>
 
-  <script src="app.js?v=studio-1"></script>
+  <script src="app.js?v=blue-1"></script>
 </body>
 </html>

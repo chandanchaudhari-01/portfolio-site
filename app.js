@@ -2,7 +2,7 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const touch=matchMedia('(pointer: coarse)').matches;
   const loader=document.getElementById('pageLoader');
-  setTimeout(()=>loader?.classList.add('done'),650);
+  setTimeout(()=>loader?.classList.add('done'),600);
 
   let portfolio=[];
   try{
@@ -11,20 +11,23 @@
   }catch{}
   try{
     const response=await fetch('assets/data/portfolio-additions.json',{cache:'no-store'});
-    if(response.ok){const additions=await response.json();if(Array.isArray(additions))portfolio=[...additions,...portfolio];}
+    if(response.ok){
+      const additions=await response.json();
+      if(Array.isArray(additions))portfolio=[...additions,...portfolio];
+    }
   }catch{}
   const unique=new Map();
   portfolio.forEach(item=>unique.set(item.src,item));
   portfolio=[...unique.values()];
 
-  const heroImages=[
+  const heroSources=[
     portfolio.find(item=>item.category==='Admissions')?.src||portfolio[0]?.src,
     portfolio.find(item=>item.category==='Advertising Campaigns')?.src||portfolio[1]?.src,
     portfolio.find(item=>item.category==='Posters & Promotional Graphics')?.src||portfolio[2]?.src
   ];
   ['heroPosterA','heroPosterB','heroPosterC'].forEach((id,index)=>{
     const image=document.getElementById(id);
-    if(image&&heroImages[index])image.src=heroImages[index];
+    if(image&&heroSources[index])image.src=heroSources[index];
   });
 
   const cursor=document.getElementById('cursor');
@@ -32,30 +35,36 @@
   if(!touch){
     cursor.style.display='flex';
     cursorDot.style.display='block';
-    let x=-100,y=-100,tx=-100,ty=-100;
+    let x=-100,y=-100,targetX=-100,targetY=-100;
     window.addEventListener('mousemove',event=>{
-      tx=event.clientX;ty=event.clientY;
-      cursorDot.style.left=tx+'px';cursorDot.style.top=ty+'px';
+      targetX=event.clientX;targetY=event.clientY;
+      cursorDot.style.left=targetX+'px';cursorDot.style.top=targetY+'px';
     });
     function moveCursor(){
-      x+=(tx-x)*.16;y+=(ty-y)*.16;
+      x+=(targetX-x)*.16;y+=(targetY-y)*.16;
       cursor.style.left=x+'px';cursor.style.top=y+'px';
       requestAnimationFrame(moveCursor);
-    }moveCursor();
-    document.querySelectorAll('a,button,.work-card,.poster').forEach(element=>{
-      element.addEventListener('mouseenter',()=>{cursor.classList.add('active');const label=element.dataset.cursor||'View';document.getElementById('cursorLabel').textContent=label;});
+    }
+    moveCursor();
+    document.querySelectorAll('a,button,.work-card,.art-frame').forEach(element=>{
+      element.addEventListener('mouseenter',()=>{
+        cursor.classList.add('active');
+        document.getElementById('cursorLabel').textContent=element.dataset.cursor||'View';
+      });
       element.addEventListener('mouseleave',()=>cursor.classList.remove('active'));
     });
   }
 
-  let audioContext=null,audioEnabled=false;
+  let audioContext=null;
+  let audioEnabled=false;
   const soundToggle=document.getElementById('soundToggle');
-  function tone(frequency=180,duration=.035){
+  function tone(frequency=220,duration=.035){
     if(!audioEnabled)return;
     audioContext ||= new (window.AudioContext||window.webkitAudioContext)();
     const oscillator=audioContext.createOscillator();
     const gain=audioContext.createGain();
-    oscillator.type='sine';oscillator.frequency.value=frequency;
+    oscillator.type='sine';
+    oscillator.frequency.value=frequency;
     gain.gain.setValueAtTime(.018,audioContext.currentTime);
     gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
     oscillator.connect(gain);gain.connect(audioContext.destination);
@@ -66,25 +75,34 @@
     soundToggle.setAttribute('aria-pressed',String(audioEnabled));
     soundToggle.querySelector('span').textContent=audioEnabled?'Sound on':'Sound off';
     soundToggle.setAttribute('aria-label',audioEnabled?'Disable interface sound':'Enable interface sound');
-    if(audioEnabled)tone(220,.08);
+    if(audioEnabled)tone(260,.08);
   });
-  document.querySelectorAll('a,button').forEach(element=>element.addEventListener('click',()=>tone(180,.025)));
+  document.querySelectorAll('a,button').forEach(element=>element.addEventListener('click',()=>tone(210,.025)));
 
   if(!reduced&&!touch){
     document.querySelectorAll('.magnetic').forEach(element=>{
       element.addEventListener('mousemove',event=>{
         const rect=element.getBoundingClientRect();
-        const x=(event.clientX-(rect.left+rect.width/2))*.12;
-        const y=(event.clientY-(rect.top+rect.height/2))*.12;
+        const x=(event.clientX-(rect.left+rect.width/2))*.11;
+        const y=(event.clientY-(rect.top+rect.height/2))*.11;
         element.style.transform=`translate(${x}px,${y}px)`;
       });
       element.addEventListener('mouseleave',()=>element.style.transform='');
+    });
+    const heroArt=document.getElementById('heroArt');
+    window.addEventListener('mousemove',event=>{
+      const x=(event.clientX/innerWidth-.5)*10;
+      const y=(event.clientY/innerHeight-.5)*8;
+      heroArt.style.transform=`rotateY(${x*.32}deg) rotateX(${y*-0.32}deg)`;
     });
   }
 
   const observer=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
-      if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
     });
   },{threshold:.12});
   document.querySelectorAll('.reveal,.mask-text').forEach(element=>observer.observe(element));
@@ -109,15 +127,6 @@
   },{rootMargin:'-45% 0px -45% 0px'});
   document.querySelectorAll('main section[id]').forEach(section=>navObserver.observe(section));
 
-  if(!reduced&&!touch){
-    const stage=document.getElementById('heroStage');
-    window.addEventListener('mousemove',event=>{
-      const x=(event.clientX/innerWidth-.5)*14;
-      const y=(event.clientY/innerHeight-.5)*10;
-      stage.style.transform=`rotateY(${x*.35}deg) rotateX(${y*-0.35}deg)`;
-    });
-  }
-
   const categories=['All work','Admissions','Social Media Design','Advertising Campaigns','Print Design','Posters & Promotional Graphics'];
   const filters=document.getElementById('filters');
   categories.forEach((category,index)=>{
@@ -129,7 +138,7 @@
       button.classList.add('active');
       const items=index?portfolio.filter(item=>item.category===category):portfolio;
       renderWork(items);
-      tone(220,.025);
+      tone(240,.025);
     };
     filters.append(button);
   });
@@ -166,9 +175,7 @@
   document.getElementById('modalClose').onclick=closeModal;
   document.getElementById('modalPrev').onclick=()=>moveModal(-1);
   document.getElementById('modalNext').onclick=()=>moveModal(1);
-  modal.addEventListener('click',event=>{
-    if(event.target===modal)closeModal();
-  });
+  modal.addEventListener('click',event=>{if(event.target===modal)closeModal();});
   modal.addEventListener('keydown',event=>{
     if(event.key==='ArrowRight')moveModal(1);
     if(event.key==='ArrowLeft')moveModal(-1);
@@ -198,8 +205,7 @@
     if(!visibleProjects.length)return;
     currentGridIndex=(currentGridIndex+direction+visibleProjects.length)%visibleProjects.length;
     document.getElementById('projectIndex').textContent=String(currentGridIndex+1).padStart(2,'0');
-    const card=grid.children[currentGridIndex];
-    card?.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+    grid.children[currentGridIndex]?.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
   }
   document.getElementById('prevProject').onclick=()=>moveGrid(-1);
   document.getElementById('nextProject').onclick=()=>moveGrid(1);
@@ -226,7 +232,6 @@
     observer.observe(card);
   });
 
-  const sections=[...document.querySelectorAll('main section[id],header[id],footer')];
   window.addEventListener('keydown',event=>{
     if(event.key==='Escape'){
       document.querySelectorAll('.motion-card.fullscreen').forEach(card=>{
