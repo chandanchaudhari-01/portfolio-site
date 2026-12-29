@@ -1,4 +1,4 @@
-(async()=>{
+﻿(async()=>{
   const baseData=JSON.parse(document.getElementById('portfolio-data').textContent);
   let additions=[];
   try{
