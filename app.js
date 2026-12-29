@@ -4,6 +4,15 @@
   const loader=document.getElementById('pageLoader');
   setTimeout(()=>loader?.classList.add('done'),600);
 
+  document.querySelectorAll('.title-line>span,.motion-heading h2,.contact-title').forEach(element=>{
+    const text=element.textContent;
+    element.setAttribute('aria-label',text);
+    element.innerHTML=[...text].map((character,index)=>{
+      if(character===' ')return '<span class="char char-space" aria-hidden="true">&nbsp;</span>';
+      return `<span class="char" style="animation-delay:${Math.min(index*.018,.18)}s" aria-hidden="true">${character}</span>`;
+    }).join('');
+  });
+
   let portfolio=[];
   try{
     const response=await fetch('assets/data/portfolio.json',{cache:'no-store'});
@@ -56,7 +65,7 @@
   }
 
   let audioContext=null;
-  let audioEnabled=false;
+  let audioEnabled=true;
   const soundToggle=document.getElementById('soundToggle');
   function tone(frequency=220,duration=.035){
     if(!audioEnabled)return;
