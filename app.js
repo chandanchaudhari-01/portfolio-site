@@ -167,7 +167,7 @@
   },{rootMargin:'-45% 0px -45% 0px'});
   document.querySelectorAll('main section[id]').forEach(section=>navObserver.observe(section));
 
-  const categories=['All work','Admissions','Social Media Design','Advertising Campaigns','Print Design','Posters & Promotional Graphics'];
+  const categories=['All work','Admissions','Social Media Design','Advertising Campaigns','Educational Design','Print Design','Posters & Promotional Graphics'];
   const filters=document.getElementById('filters');
   categories.forEach((category,index)=>{
     const button=document.createElement('button');
@@ -274,7 +274,6 @@
 
   const documentGrid=document.getElementById('documentGrid');
   const fallbackDocuments=[
-    {title:'Chandan Chaudhari Resume',category:'Resume',pdf_url:'documents/Chandan Chaudhari Resume.pdf'},
     {title:'ONYX Education Prospectus',category:'Prospectus',pdf_url:'documents/ONYX_Education_Consultancy_Prospectus.pdf'},
     {title:'Portfolio PDF',category:'Portfolio',pdf_url:'documents/Portfolio.pdf'}
   ];
