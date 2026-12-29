@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123B70">
+  <title>CHANDAN® STUDIO — Admin</title>
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <main id="loginView" class="login-view">
+    <section class="login-card" aria-labelledby="loginTitle">
+      <a class="brand" href="../index.html"><b>CHANDAN</b><sup>®</sup></a>
+      <div>
+        <span class="eyebrow">CHANDAN® STUDIO</span>
+        <h1 id="loginTitle">Administrator login</h1>
+      </div>
+      <div id="setupWarning" class="setup-warning" role="alert"></div>
+      <form id="loginForm" class="login-form">
+        <label>Email<input id="email" type="email" autocomplete="email" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">Sign in</button>
+        <p id="loginStatus" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <main id="dashboard" class="dashboard" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="../index.html"><b>CHANDAN</b><sup>®</sup></a>
+      <nav aria-label="Admin navigation">
+        <button class="nav-item active" data-view="overview">Overview</button>
+        <button class="nav-item" data-view="projects">Portfolio projects</button>
+        <button class="nav-item" data-view="documents">PDF documents</button>
+        <button class="nav-item" data-view="categories">Categories</button>
+        <button class="nav-item" data-view="media">Media library</button>
+        <button class="nav-item" data-view="drafts">Drafts</button>
+        <button class="nav-item" data-view="published">Published</button>
+        <button class="nav-item" data-view="settings">Settings</button>
+      </nav>
+      <button id="logoutButton" class="logout">Sign out</button>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <button id="mobileMenu" class="mobile-menu" aria-label="Open admin menu">Menu</button>
+        <div><span class="eyebrow">CHANDAN® STUDIO</span><h1 id="viewTitle">Overview</h1></div>
+        <button id="quickUpload" class="primary">Upload centre</button>
+      </header>
+      <div id="adminStatus" class="admin-status" role="status"></div>
+      <section id="viewContent" class="view-content"></section>
+    </section>
+  </main>
+
+  <dialog id="projectDialog" class="editor-dialog">
+    <form id="projectForm" method="dialog">
+      <header><div><span class="eyebrow">Portfolio project</span><h2 id="projectDialogTitle">New project</h2></div><button type="button" id="closeProject" aria-label="Close">×</button></header>
+      <input id="projectId" type="hidden">
+      <div class="form-grid">
+        <label>Project title<input id="projectTitle" required></label>
+        <label>Category<select id="projectCategory"></select></label>
+        <label>Client name<input id="projectClient"></label>
+        <label>Project date<input id="projectDate" type="date"></label>
+        <label class="full">Description<textarea id="projectDescription" rows="4"></textarea></label>
+        <label class="full">Tags<input id="projectTags" placeholder="campaign, admissions, social media"></label>
+        <label>Display order<input id="projectOrder" type="number" value="0"></label>
+        <label>Status<select id="projectStatus"><option value="draft">Draft</option><option value="published">Published</option></select></label>
+        <label class="check"><input id="projectFeatured" type="checkbox"> Featured project</label>
+        <label class="full">Artwork files<input id="projectFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+      </div>
+      <footer><button type="button" id="previewProject" class="secondary">Preview</button><button type="submit" class="primary">Save project</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="documentDialog" class="editor-dialog">
+    <form id="documentForm" method="dialog">
+      <header><div><span class="eyebrow">PDF document</span><h2 id="documentDialogTitle">New document</h2></div><button type="button" id="closeDocument" aria-label="Close">×</button></header>
+      <input id="documentId" type="hidden">
+      <div class="form-grid">
+        <label>Document title<input id="documentTitle" required></label>
+        <label>Category<input id="documentCategory" value="Portfolio"></label>
+        <label class="full">Description<textarea id="documentDescription" rows="4"></textarea></label>
+        <label class="full">Tags<input id="documentTags" placeholder="resume, prospectus, portfolio"></label>
+        <label>Display order<input id="documentOrder" type="number" value="0"></label>
+        <label>Status<select id="documentStatus"><option value="draft">Draft</option><option value="published">Published</option></select></label>
+        <label class="check"><input id="documentFeatured" type="checkbox"> Featured document</label>
+        <label class="full">PDF file<input id="documentPdf" type="file" accept="application/pdf"></label>
+        <label class="full">Cover image<input id="documentCover" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      </div>
+      <footer><button type="button" id="previewDocument" class="secondary">Preview</button><button type="submit" class="primary">Save document</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="previewDialog" class="preview-dialog">
+    <button id="closePreview" class="preview-close" type="button">×</button>
+    <div id="previewContent"></div>
+  </dialog>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>

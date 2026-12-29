@@ -28,6 +28,31 @@
   const unique=new Map();
   portfolio.forEach(item=>unique.set(item.src,item));
   portfolio=[...unique.values()];
+  const optimizedMedia=src=>src&&src.endsWith('.jpg')?src.replace(/\.jpg$/i,'.webp'):src;
+
+  let cmsDocuments=[];
+  try{
+    const cmsConfig=await fetch('assets/data/cms-config.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({enabled:false}));
+    if(cmsConfig.enabled&&cmsConfig.supabaseUrl&&cmsConfig.anonKey){
+      const headers={apikey:cmsConfig.anonKey,Authorization:'Bearer '+cmsConfig.anonKey};
+      const remote=await fetch(cmsConfig.supabaseUrl+'/rest/v1/projects?select=*,project_images(*),categories(*)&status=eq.published&order=display_order.asc',{headers}).then(r=>r.ok?r.json():[]);
+      if(Array.isArray(remote)&&remote.length){
+        const remotePortfolio=remote.flatMap(project=>(project.project_images||[]).map((image,index)=>({
+          id:project.id,
+          src:image.public_url,
+          title:project.title+(project.project_images.length>1?` — ${index+1}`:''),
+          description:project.description||'',
+          client:project.client_name||project.categories?.name||'CHANDAN®',
+          category:project.categories?.name||'Digital Content',
+          clientKey:'cms-'+project.id,
+          featured:project.featured,
+          displayOrder:project.display_order
+        })));
+        if(remotePortfolio.length)portfolio=[...remotePortfolio,...portfolio];
+      }
+      cmsDocuments=await fetch(cmsConfig.supabaseUrl+'/rest/v1/documents?select=*&status=eq.published&order=display_order.asc',{headers}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+    }
+  }catch{}
 
   const heroSources=[
     portfolio.find(item=>item.category==='Admissions')?.src||portfolio[0]?.src,
@@ -36,7 +61,7 @@
   ];
   ['heroPosterA','heroPosterB','heroPosterC'].forEach((id,index)=>{
     const image=document.getElementById(id);
-    if(image&&heroSources[index])image.src=heroSources[index];
+    if(image&&heroSources[index])image.src=optimizedMedia(heroSources[index]);
   });
 
   const cursor=document.getElementById('cursor');
@@ -171,7 +196,7 @@
     modalIndex=index;
     const item=visibleProjects[modalIndex];
     if(!item)return;
-    modalImage.src=item.src;
+    modalImage.src=optimizedMedia(item.src);
     modalImage.alt=item.title;
     modalTitle.textContent=item.title;
     modalCategory.textContent=item.category;
@@ -206,7 +231,7 @@
       card.className='work-card';
       card.tabIndex=0;
       card.dataset.cursor='Open';
-      card.innerHTML=`<img src="${item.src}" alt="${item.title}" loading="${index>5?'lazy':'eager'}"><div class="work-meta"><div><span>${item.category}</span><h3>${item.title}</h3></div><i class="work-open">↗</i></div>`;
+      card.innerHTML=`<img src="${optimizedMedia(item.src)}" alt="${item.title}" loading="${index>5?'lazy':'eager'}" decoding="async"><div class="work-meta"><div><span>${item.category}</span><h3>${item.title}</h3></div><i class="work-open">↗</i></div>`;
       card.onclick=()=>openModal(index);
       card.onkeydown=event=>{if(event.key==='Enter'||event.key===' ')openModal(index)};
       grid.append(card);
@@ -244,6 +269,24 @@
       }
     };
     motionTrack.append(card);
+    observer.observe(card);
+  });
+
+  const documentGrid=document.getElementById('documentGrid');
+  const fallbackDocuments=[
+    {title:'Chandan Chaudhari Resume',category:'Resume',pdf_url:'documents/Chandan Chaudhari Resume.pdf'},
+    {title:'ONYX Education Prospectus',category:'Prospectus',pdf_url:'documents/ONYX_Education_Consultancy_Prospectus.pdf'},
+    {title:'Portfolio PDF',category:'Portfolio',pdf_url:'documents/Portfolio.pdf'}
+  ];
+  const publishedDocuments=cmsDocuments.length?cmsDocuments:fallbackDocuments;
+  publishedDocuments.forEach(documentRow=>{
+    const card=document.createElement('article');
+    card.className='document-card reveal';
+    const cover=documentRow.cover_url
+      ?`<img src="${documentRow.cover_url}" alt="${documentRow.title} document cover">`
+      :'<div class="document-fallback">PDF</div>';
+    card.innerHTML=`<a class="document-cover" href="pdf-viewer.html?file=${encodeURIComponent(documentRow.pdf_url)}" aria-label="Open ${documentRow.title}">${cover}</a><div class="document-card-info"><div><span>${documentRow.category||'Document'}</span><h3>${documentRow.title}</h3></div><a class="document-open" href="pdf-viewer.html?file=${encodeURIComponent(documentRow.pdf_url)}" aria-label="Open ${documentRow.title} PDF">↗</a></div>`;
+    documentGrid.append(card);
     observer.observe(card);
   });
 
