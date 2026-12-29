@@ -1,4 +1,4 @@
-# PORTFOLIO
+# CHANDAN® — Portfolio
 
 A playful, motion-led design portfolio with one-design-at-a-time browsing, uncropped artwork, animated client galleries, promotional videos, and a two-page flip-through prospectus.
 
