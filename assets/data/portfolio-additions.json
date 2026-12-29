@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "client": "Admissions Designs",
+    "category": "Admissions",
+    "title": "Admission",
+    "src": "assets/images/01_Admissions_Designs/Admission.jpg",
+    "clientKey": "01_Admissions_Designs"
+  },
+  {
+    "client": "Admissions Designs",
+    "category": "Admissions",
+    "title": "Admission Open",
+    "src": "assets/images/01_Admissions_Designs/Admission_Open.jpg",
+    "clientKey": "01_Admissions_Designs"
+  },
+  {
+    "client": "Admissions Designs",
+    "category": "Admissions",
+    "title": "College",
+    "src": "assets/images/01_Admissions_Designs/College.jpg",
+    "clientKey": "01_Admissions_Designs"
+  },
+  {
+    "client": "Admissions Designs",
+    "category": "Admissions",
+    "title": "Montessori",
+    "src": "assets/images/01_Admissions_Designs/Montessori.jpg",
+    "clientKey": "01_Admissions_Designs"
+  },
+  {
+    "client": "Admissions Designs",
+    "category": "Admissions",
+    "title": "Multi Facility College",
+    "src": "assets/images/01_Admissions_Designs/Multi_Facility_College.jpg",
+    "clientKey": "01_Admissions_Designs"
+  },
+  {
+    "client": "Admissions Designs",
+    "category": "Admissions",
+    "title": "Playgroup Admission",
+    "src": "assets/images/01_Admissions_Designs/Playgroup_Admission.jpg",
+    "clientKey": "01_Admissions_Designs"
+  }
+]
