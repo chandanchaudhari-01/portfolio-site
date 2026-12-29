@@ -1,44 +1,44 @@
 [
   {
-    "client": "Aarambha College",
-    "category": "Social Media Campaigns",
-    "title": "Admissions Open 2027-28",
-    "src": "assets/images/08_Aarambha_College__Social_Media_Campaigns__Admission.jpg",
-    "clientKey": "08_Aarambha_College"
+    "client": "Admissions Designs",
+    "category": "Admissions",
+    "title": "Admission",
+    "src": "assets/images/01_Admissions_Designs/Admission.jpg",
+    "clientKey": "01_Admissions_Designs"
   },
   {
-    "client": "Aarambha College",
-    "category": "Social Media Campaigns",
+    "client": "Admissions Designs",
+    "category": "Admissions",
     "title": "Admission Open",
-    "src": "assets/images/08_Aarambha_College__Social_Media_Campaigns__Admission_Open.jpg",
-    "clientKey": "08_Aarambha_College"
+    "src": "assets/images/01_Admissions_Designs/Admission_Open.jpg",
+    "clientKey": "01_Admissions_Designs"
   },
   {
-    "client": "Aarambha College",
-    "category": "Social Media Campaigns",
-    "title": "College Admissions Open",
-    "src": "assets/images/08_Aarambha_College__Social_Media_Campaigns__College.jpg",
-    "clientKey": "08_Aarambha_College"
+    "client": "Admissions Designs",
+    "category": "Admissions",
+    "title": "College",
+    "src": "assets/images/01_Admissions_Designs/College.jpg",
+    "clientKey": "01_Admissions_Designs"
   },
   {
-    "client": "Aarambha College",
-    "category": "Social Media Campaigns",
-    "title": "Montessori Step by Step",
-    "src": "assets/images/08_Aarambha_College__Social_Media_Campaigns__Montessori.jpg",
-    "clientKey": "08_Aarambha_College"
+    "client": "Admissions Designs",
+    "category": "Admissions",
+    "title": "Montessori",
+    "src": "assets/images/01_Admissions_Designs/Montessori.jpg",
+    "clientKey": "01_Admissions_Designs"
   },
   {
-    "client": "Aarambha College",
-    "category": "Social Media Campaigns",
-    "title": "Multi-Facility College Admissions",
-    "src": "assets/images/08_Aarambha_College__Social_Media_Campaigns__Multi_Facility_College.jpg",
-    "clientKey": "08_Aarambha_College"
+    "client": "Admissions Designs",
+    "category": "Admissions",
+    "title": "Multi Facility College",
+    "src": "assets/images/01_Admissions_Designs/Multi_Facility_College.jpg",
+    "clientKey": "01_Admissions_Designs"
   },
   {
-    "client": "Aarambha College",
-    "category": "Social Media Campaigns",
-    "title": "Playgroup Admissions Open",
-    "src": "assets/images/08_Aarambha_College__Social_Media_Campaigns__Playgroup_Admission.jpg",
-    "clientKey": "08_Aarambha_College"
+    "client": "Admissions Designs",
+    "category": "Admissions",
+    "title": "Playgroup Admission",
+    "src": "assets/images/01_Admissions_Designs/Playgroup_Admission.jpg",
+    "clientKey": "01_Admissions_Designs"
   }
 ]
