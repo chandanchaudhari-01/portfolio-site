@@ -16,7 +16,7 @@ if(heroTitle)heroTitle.innerHTML='<span class="kinetic">CHANDAN</span><span clas
 const heroLead=document.querySelector('.hero-lead');
 if(heroLead)heroLead.innerHTML='Brand and communication designer creating clear, memorable visual systems for businesses, education, hospitality and events.';
 const heroActions=document.querySelector('.hero-actions');
-if(heroActions)heroActions.innerHTML='<a class="button" href="#work">View selected work ↓</a><a class="button outline" href="#contact">Start a project ↗</a>';
+if(heroActions)heroActions.innerHTML='<a class="button" href="#work">View selected work ↓</a><a class="button outline" href="https://wa.me/message/KFHWBM3IJPDUC1" target="_blank" rel="noopener">WhatsApp me ↗</a>';
 const heroNote=document.querySelector('.hero-note');
 if(heroNote)heroNote.textContent='Brand identity · Campaign design · Social media · Print';
 const workEyebrow=document.querySelector('#work .eyebrow');
@@ -39,6 +39,20 @@ const motionIntro=document.querySelector('#motion .section-head p');
 if(motionIntro)motionIntro.textContent='Short-form promotional motion designed for digital channels.';
 const contactHeading=document.querySelector('.contact-copy h2');
 if(contactHeading)contactHeading.innerHTML='Let’s work<br>together.';
+const contactCopy=document.querySelector('.contact-copy');
+if(contactCopy&&!contactCopy.querySelector('.contact-details')){
+ const details=document.createElement('div');
+ details.className='contact-details';
+ details.innerHTML='<p>Bharatpur-10, Kamana Chowk, Nepal</p><a href="tel:+9779812662292">+977-9812662292</a><a href="mailto:chandan@whitehouse.com.np">chandan@whitehouse.com.np</a><a href="mailto:jaiswalc064@gmail.com">jaiswalc064@gmail.com</a>';
+ contactCopy.append(details);
+}
+const contactButton=document.querySelector('.contact-card .button');
+if(contactButton){
+ contactButton.textContent='Chat on WhatsApp ↗';
+ contactButton.href='https://wa.me/message/KFHWBM3IJPDUC1';
+ contactButton.target='_blank';
+ contactButton.rel='noopener';
+}
 const footer=document.querySelector('.footer span');
 if(footer)footer.textContent='CHANDAN CHAUDHARI · GRAPHIC DESIGNER';
 const marqueeTrack=document.querySelector('.marquee-track');

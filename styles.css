@@ -275,6 +275,9 @@ body{background:#101010;color:#fffaf4;font-family:var(--body);font-size:16px;lin
 .contact-card:after{display:none}
 .contact-copy .eyebrow{color:#dbe4ff}
 .contact-copy h2{font-family:var(--body);font-weight:760;text-transform:none}
+.contact-details{display:grid;gap:4px;margin-top:18px;font-size:13px;line-height:1.55}
+.contact-details p{margin:0 0 4px;color:#dbe4ff}
+.contact-details a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .contact-card .button{border-radius:6px;background:#111827;color:#fff}
 .footer{background:#111827;color:#aab2bf}
 
