@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chandanchaudhari-01.github.io/portfolio-site/sitemap.xml

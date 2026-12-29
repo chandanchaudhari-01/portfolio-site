@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123B70">
+  <title>PDF Viewer — CHANDAN®</title>
+  <link rel="stylesheet" href="pdf-viewer.css?v=1">
+</head>
+<body>
+  <header class="viewer-header">
+    <a class="viewer-brand" href="index.html#documents">CHANDAN<sup>®</sup></a>
+    <div class="viewer-title" id="viewerTitle">Document</div>
+    <a class="viewer-download" id="downloadLink" href="#" download>Download PDF</a>
+  </header>
+  <main class="viewer-shell">
+    <aside class="thumbnail-sidebar" id="thumbnailSidebar" aria-label="Page thumbnails">
+      <button id="closeThumbnails" class="sidebar-close" aria-label="Close thumbnails">×</button>
+      <div id="thumbnailList"></div>
+    </aside>
+    <section class="viewer-stage" id="viewerStage">
+      <button id="openThumbnails" class="thumbnail-toggle" aria-label="Open thumbnails">Pages</button>
+      <div class="page-stage" id="pageStage"><div id="loading" class="loading">Loading PDF…</div><canvas id="pdfCanvas"></canvas></div>
+    </section>
+  </main>
+  <footer class="viewer-controls">
+    <button id="prevPage" aria-label="Previous page">←</button>
+    <span><input id="pageNumber" type="number" min="1" value="1" aria-label="Current page"> / <b id="pageCount">—</b></span>
+    <button id="nextPage" aria-label="Next page">→</button>
+    <span class="control-divider"></span>
+    <button id="zoomOut" aria-label="Zoom out">−</button>
+    <span id="zoomLabel">100%</span>
+    <button id="zoomIn" aria-label="Zoom in">+</button>
+    <button id="fullscreen" aria-label="Open full screen">Full screen</button>
+  </footer>
+  <script type="module" src="pdf-viewer.js?v=1"></script>
+</body>
+</html>
